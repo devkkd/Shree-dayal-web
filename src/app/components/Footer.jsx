@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 const plusJakarta = Plus_Jakarta_Sans({
@@ -25,6 +26,11 @@ const collections = [
 ];
 
 export default function Footer() {
+  const [open, setOpen] = useState(null);
+
+const toggle = (section) => {
+  setOpen(open === section ? null : section);
+};
   return (
     <footer className={`footer ${plusJakarta.className}`}>
       
@@ -98,42 +104,45 @@ export default function Footer() {
 
             </div>
 
-            {/* Collection */}
-            <div>
-              <h5>OUR COLLECTION</h5>
+        {/* ================= Desktop ================= */}
 
-              <ul>
-                {collections.map((item) => (
-                  <li key={item}>
-                    <Link href="#">
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+<div className="desktop-footer-column">
 
-            {/* Quick Links */}
-            <div>
-              <h5>QUICK LINKS</h5>
+  <h5>OUR COLLECTION</h5>
 
-              <ul>
-                <li><Link href="#">About Us</Link></li>
-                <li><Link href="#">Our Process</Link></li>
-                <li><Link href="#">Our Craft Techniques</Link></li>
-                <li><Link href="#">Request a Quote</Link></li>
-                <li><Link href="#">Contact Us</Link></li>
-                <li><Link href="/faq">FAQ's</Link></li>
-                <li><Link href="#">Terms of Service</Link></li>
-                <li><Link href="#">Privacy Policy</Link></li>
-              </ul>
-            </div>
+  <ul>
+    {collections.map((item) => (
+      <li key={item}>
+        <Link href="/ourProduct">{item}</Link>
+      </li>
+    ))}
+  </ul>
 
-       {/* Social */}
-<div>
+</div>
+
+<div className="desktop-footer-column">
+
+  <h5>QUICK LINKS</h5>
+
+  <ul>
+    <li><Link href="/about">About Us</Link></li>
+    <li><Link href="/process">Our Process</Link></li>
+    <li><Link href="/techniques">Our Craft Techniques</Link></li>
+    <li><Link href="#">Request a Quote</Link></li>
+    <li><Link href="/contact">Contact Us</Link></li>
+    <li><Link href="/faq">FAQ's</Link></li>
+    <li><Link href="#">Terms of Service</Link></li>
+    <li><Link href="#">Privacy Policy</Link></li>
+  </ul>
+
+</div>
+
+<div className="desktop-footer-column">
+
   <h5>FOLLOW US</h5>
 
   <div className="social-links">
+
     <a href="#" className="social-row">
       <FaInstagram />
       <span>Instagram</span>
@@ -148,32 +157,161 @@ export default function Footer() {
       <FaYoutube />
       <span>YouTube</span>
     </a>
+
   </div>
+
 </div>
 
-            {/* Contact */}
-            <div>
-              <h5>OUR COLLECTION</h5>
+<div className="desktop-footer-column">
 
-              <p className="address">
-                Shree Dayal Fashions LLP
-                <br />
-                G1, 94, Tonk Rd,
-                Ricco Industrial Area,
-                <br />
-                Sitapura Industrial Area,
-                Jaipur Rajasthan 302029
-              </p>
+  <h5>CONTACT</h5>
 
-              <p className="contact">
-                Call : 093146 34747
-              </p>
+  <p className="address">
+    Shree Dayal Fashions LLP
+    <br />
+    G1,94 Tonk Road,
+    <br />
+    Sitapura Industrial Area,
+    <br />
+    Jaipur Rajasthan 302029
+  </p>
 
-              <p className="contact">
-                Email :
-                sales@shreedayalexport.com
-              </p>
-            </div>
+  <p className="contact">
+    Call : 09314634747
+  </p>
+
+  <p className="contact">
+    Email :
+    sales@shreedayalexport.com
+  </p>
+
+</div>
+
+{/* ================= Mobile ================= */}
+
+<div className="mobile-footer">
+
+  {/* COLLECTION */}
+
+  <details>
+
+    <summary>OUR COLLECTION</summary>
+
+    <ul>
+      {collections.map((item) => (
+        <li key={item}>
+          <Link href="/ourProduct">{item}</Link>
+        </li>
+      ))}
+    </ul>
+
+  </details>
+
+  {/* QUICK */}
+
+  <details>
+
+    <summary>QUICK LINKS</summary>
+
+    <ul>
+
+      <li><Link href="/about">About Us</Link></li>
+
+      <li><Link href="/process">Our Process</Link></li>
+
+      <li><Link href="/techniques">Our Craft Techniques</Link></li>
+
+      <li><Link href="#">Request a Quote</Link></li>
+
+      <li><Link href="/contact">Contact Us</Link></li>
+
+      <li><Link href="/faq">FAQ's</Link></li>
+
+      <li><Link href="#">Terms of Service</Link></li>
+
+      <li><Link href="#">Privacy Policy</Link></li>
+
+    </ul>
+
+  </details>
+
+  {/* SOCIAL */}
+
+  <details>
+
+    <summary>FOLLOW US</summary>
+
+    <div className="social-links">
+
+      <a href="#" className="social-row">
+
+        <FaInstagram />
+
+        <span>Instagram</span>
+
+      </a>
+
+      <a href="#" className="social-row">
+
+        <FaFacebookF />
+
+        <span>Facebook</span>
+
+      </a>
+
+      <a href="#" className="social-row">
+
+        <FaYoutube />
+
+        <span>YouTube</span>
+
+      </a>
+
+    </div>
+
+  </details>
+
+  {/* CONTACT */}
+
+  <details>
+
+    <summary>CONTACT</summary>
+
+    <p className="address">
+
+      Shree Dayal Fashions LLP
+
+      <br />
+
+      G1,94 Tonk Road
+
+      <br />
+
+      Sitapura Industrial Area
+
+      <br />
+
+      Jaipur Rajasthan 302029
+
+    </p>
+
+    <p className="contact">
+
+      Call : 09314634747
+
+    </p>
+
+    <p className="contact">
+
+      Email :
+
+      sales@shreedayalexport.com
+
+    </p>
+
+  </details>
+
+</div>
 
           </div>
 
@@ -195,9 +333,17 @@ export default function Footer() {
   Certifications Fair Trade • GOTS • SEDEX
 </p>
 
-          <p>
-            Crafted by : Kontent Kraft Digital
-          </p>
+<p>
+  Crafted by :{" "}
+  <a
+    href="https://www.kontentkraftdigital.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="kkd-link"
+  >
+    <strong>Kontent Kraft Digital</strong>
+  </a>
+</p>
 
         </div>
         {/* Footer Banner Image */}
@@ -435,6 +581,24 @@ export default function Footer() {
   object-fit:cover;
   display:block;
 }
+  .desktop-footer-column{
+display:block;
+}
+
+.mobile-footer{
+display:none;
+}
+.kkd-link{
+  color:#111;
+  font-weight:700;
+  text-decoration:none;
+  transition:all .3s ease;
+}
+
+.kkd-link:hover{
+  color:#649933;
+  text-decoration:underline;
+}
 
         /* ── 1280px ── */
         @media (max-width:1280px){
@@ -515,7 +679,112 @@ export default function Footer() {
             .footer-banner-img{
     height:90px;
   }
+.desktop-footer-column{
+display:none;
+}
 
+.mobile-footer{
+display:block;
+width:100%;
+}
+
+.mobile-footer details{
+  border-bottom:1px solid #e5e5e5;
+  padding:18px 0;
+}
+
+.mobile-footer details:last-child{
+  border-bottom:none;
+  padding-bottom:0;
+  margin-bottom:0;
+}
+
+.mobile-footer summary{
+
+list-style:none;
+
+cursor:pointer;
+
+font-size:14px;
+
+font-weight:700;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.mobile-footer summary::-webkit-details-marker{
+
+display:none;
+
+}
+
+.mobile-footer summary::after{
+
+content:"+";
+
+font-size:20px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.mobile-footer details[open] summary::after{
+
+content:"−";
+
+}
+
+.mobile-footer ul{
+
+margin-top:18px;
+
+padding-left:0;
+
+}
+
+.mobile-footer li{
+
+margin-bottom:12px;
+
+}
+
+.mobile-footer .social-links{
+
+margin-top:18px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+}
+
+.mobile-footer .address{
+
+margin-top:18px;
+
+}
+
+.mobile-footer .contact{
+  margin-top:10px;
+  margin-bottom:0;
+}
+
+.mobile-footer details:last-child .contact:last-child{
+  margin-bottom:0 !important;
+}
+
+.mobile-footer details:last-child .address{
+  margin-bottom:10px;
+}
         }
 
         /* ── Mobile 480px ── */

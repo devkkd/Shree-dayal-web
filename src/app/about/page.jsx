@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useRef } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import WhyChooseUs from "../components/WhyChooseUs";
 
@@ -13,61 +14,61 @@ const plusJakarta = Plus_Jakarta_Sans({
 const capabilities = [
   {
     id: 1,
-    image: "/about/4.png",
+    image: "/process/22.png",
     title: "Sampling Division",
     text: "CAD pattern making and sample development for new styles",
   },
   {
     id: 2,
-    image: "/about/5.png",
+    image: "/process/19.png",
     title: "Fabric Store",
     text: "Organised storage for woven and knit fabrics across all fibre types",
   },
   {
     id: 3,
-    image: "/about/6.png",
+    image: "/process/23.png",
     title: "Trim & Accessories Store",
     text: "In-house inventory of all production accessories",
   },
   {
     id: 4,
-    image: "/about/7.png",
+    image: "/process/18.png",
     title: "Cutting Division",
     text: "Precision fabric spreading and cutting with 4 fabric cutting machines",
   },
   {
     id: 5,
-    image: "/about/8.png",
+    image: "/process/16.png",
     title: "Stitching Floor",
     text: "300 single needle machines, 20 over locks, smocking, button hole and speciality machines",
   },
   {
     id: 6,
-    image: "/about/9.png",
+    image: "/process/15.png",
     title: "Embroidery Unit",
     text: "Multi-head computerised embroidery machines for consistent decorative work",
   },
   {
     id: 7,
-    image: "/about/10.png",
+    image: "/process/14.png",
     title: "Thread Cutting & Finishing",
     text: "Detailed garment finishing and thread trimming",
   },
   {
     id: 8,
-    image: "/about/11.png",
+    image: "/process/13.png",
     title: "Checking & Spotting",
     text: "Thorough garment inspection and stain removal",
   },
   {
     id: 9,
-    image: "/about/12.png",
+    image: "/process/10.png",
     title: "Press & Packing",
     text: "12 steam irons, 2 flat folding machines, professional packaging for export",
   },
   {
     id: 10,
-    image: "/about/13.png",
+    image: "/process/12.png",
     title: "Dispatch",
     text: "Organised carton storage and export dispatch coordination",
   },
@@ -102,6 +103,33 @@ text:"Time-matched engineered production to meet every delivery deadline."
 ];
 
 export default function AboutPage(){
+
+  const [expandedMessages, setExpandedMessages] = useState({
+    chairman: false,
+    owner1: false,
+    owner2: false,
+  });
+  const sliderRef = useRef(null);
+const [activeDot, setActiveDot] = useState(0);
+
+  const toggleMessage = (key) => {
+    setExpandedMessages((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+  const handleSliderScroll = () => {
+  const slider = sliderRef.current;
+  if (!slider) return;
+
+  const maxScroll = slider.scrollWidth - slider.clientWidth;
+  const progress = slider.scrollLeft / maxScroll;
+
+  const totalDots = 5;
+  const current = Math.min(
+    totalDots - 1,
+    Math.round(progress * (totalDots - 1))
+  );
+
+  setActiveDot(current);
+};
 
 return(
 
@@ -197,70 +225,14 @@ return(
           />
 
         </div>
-                {/* ================= OWNER MESSAGE ================= */}
+           {/* ================= CHAIRMAN MESSAGE ================= */}
 
         <div className="message-card">
 
           <div className="message-image">
 
             <Image
-              src="/about/2.png"
-              alt="Owner"
-              fill
-              className="person-image"
-            />
-
-          </div>
-
-          <div className="message-content">
-
-  <h2>Owner's Message</h2>
-
-
-
-  <p>
-    <strong>Welcome to Shree Dayal Fashions LLP.</strong><br/>
-    At Shree Dayal Fashions, our journey has always been guided by a simple
-    belief — quality, trust, and customer satisfaction are the foundations of
-    long-term success. From our manufacturing facility in Jaipur, we are
-    committed to delivering premium-quality garments and fashion products that
-    meet the evolving demands of both domestic and international markets.
-  </p>
-
-  <p>
-    Every product we create reflects our dedication to craftsmanship,
-    attention to detail, and continuous innovation. We believe that fashion is
-    not just about clothing; it is about creating confidence, comfort, and
-    lasting value for our customers.
-  </p>
-
-  <p>
-    As we continue to grow, our focus remains on maintaining the highest
-    standards of quality, ethical business practices, and strong relationships
-    with our clients, partners, and employees. We are grateful for the trust
-    placed in us and look forward to building a future defined by excellence
-    and innovation.
-  </p>
-
-  <p>
-    Thank you for being a part of our journey.
-  </p>
-
-  <h4>
-    Mukesh Sharma, Owner, Shree Dayal Fashions LLP
-  </h4>
-
-</div>
-
-        </div>
-                {/* ================= CHAIRMAN MESSAGE ================= */}
-
-        <div className="message-card">
-
-          <div className="message-image">
-
-            <Image
-              src="/about/3.png"
+              src="/about1.jpg"
               alt="Chairman"
               fill
               className="person-image"
@@ -272,35 +244,42 @@ return(
 
   <h2>Chairman's Message</h2>
 
-  <p>
-    <strong>Shree Dayal Fashions LLP</strong> was established with a vision to
-    create a modern fashion manufacturing company that seamlessly blends
-    traditional craftsmanship with contemporary design and global quality
-    standards.
-  </p>
+  <div className="message-preview">
 
-  <p>
-    Since our inception, we have focused on building a strong foundation rooted
-    in integrity, innovation, and operational excellence. Our objective has
-    always been to deliver products that not only meet market expectations but
-    consistently exceed them through superior quality, timely delivery, and a
-    customer-centric approach.
-  </p>
+    <p>
+      <strong>Shree Dayal Fashions LLP</strong> was established with a vision to
+      create a modern fashion manufacturing company that seamlessly blends
+      traditional craftsmanship with contemporary design and global quality
+      standards.
+    </p>
 
-  <p>
-    The fashion industry continues to evolve rapidly, and we embrace this
-    transformation by investing in advanced technology, skilled talent, and
-    sustainable manufacturing practices. Our team remains committed to ensuring
-    that every product reflects our dedication to precision, creativity, and
-    reliability.
-  </p>
+  </div>
 
-  <p>
-    As we move forward, we remain focused on expanding our capabilities,
-    strengthening our partnerships, and contributing positively to the global
-    fashion industry. We extend our sincere gratitude to our customers,
-    business associates, and employees for their continued trust and support.
-  </p>
+  <div className={`message-hidden ${expandedMessages.chairman ? "open" : ""}`}>
+
+    <p>
+      Since our inception, we have focused on building a strong foundation rooted
+      in integrity, innovation, and operational excellence.
+    </p>
+
+    <p>
+      The fashion industry continues to evolve rapidly, and we embrace this
+      transformation by investing in advanced technology...
+    </p>
+
+    <p>
+      As we move forward, we remain focused on expanding our capabilities...
+    </p>
+
+  </div>
+
+  <button
+    type="button"
+    className="toggle-message-btn"
+    onClick={() => toggleMessage("chairman")}
+  >
+    {expandedMessages.chairman ? "Read Less ↑" : "See Full Message ↓"}
+  </button>
 
   <h4>
     Sitaram Sharma, Chairman, Shree Dayal Fashions LLP
@@ -310,6 +289,134 @@ return(
 
         </div>
 
+                {/* ================= OWNER MESSAGE ================= */}
+
+        <div className="message-card">
+
+          <div className="message-image">
+
+            <Image
+              src="/about3.jpg"
+              alt="Owner"
+              fill
+              className="person-image"
+            />
+
+          </div>
+
+          <div className="message-content">
+
+  <h2>Owner's Message</h2>
+
+  <div className="message-preview">
+
+    <p>
+      <strong>Welcome to Shree Dayal Fashions LLP.</strong><br/>
+      At Shree Dayal Fashions, our journey has always been guided by a simple
+      belief — quality, trust, and customer satisfaction are the foundations of
+      long-term success. From our manufacturing facility in Jaipur, we are
+      committed to delivering premium-quality garments and fashion products that
+      meet the evolving demands of both domestic and international markets.
+    </p>
+
+  </div>
+
+  <div className={`message-hidden ${expandedMessages.owner1 ? "open" : ""}`}>
+
+    <p>
+      Every product we create reflects our dedication to craftsmanship,
+      attention to detail, and continuous innovation. We believe that fashion is
+      not just about clothing; it is about creating confidence, comfort, and
+      lasting value for our customers.
+    </p>
+
+    <p>
+      As we continue to grow, our focus remains on maintaining the highest
+      standards of quality, ethical business practices, and strong relationships
+      with our clients, partners, and employees. We are grateful for the trust
+      placed in us and look forward to building a future defined by excellence
+      and innovation.
+    </p>
+
+    <p>
+      Thank you for being a part of our journey.
+    </p>
+
+  </div>
+
+  <button
+    type="button"
+    className="toggle-message-btn"
+    onClick={() => toggleMessage("owner1")}
+  >
+    {expandedMessages.owner1 ? "Read Less ↑" : "See Full Message ↓"}
+  </button>
+
+  <h4>
+    Mukesh Sharma, Owner, Shree Dayal Fashions LLP
+  </h4>
+
+</div>
+
+        </div>
+           <div className="message-card">
+
+          <div className="message-image">
+
+            <Image
+              src="/about2.jpg"
+              alt="Owner"
+              fill
+              className="person-image"
+            />
+
+          </div>
+
+          <div className="message-content">
+
+  <h2>Owner's Message</h2>
+
+  <div className="message-preview">
+
+    <p>
+      <strong>Welcome to Shree Dayal Fashions LLP.</strong><br/>
+      At Shree Dayal Fashions LLP, we believe that true success is built through consistency, integrity, and a passion for excellence. Every order we undertake is handled with dedication, precision, and a commitment to exceeding our customers' expectations.
+    </p>
+
+  </div>
+
+  <div className={`message-hidden ${expandedMessages.owner2 ? "open" : ""}`}>
+
+    <p>
+      Our strength lies in combining skilled craftsmanship with modern manufacturing processes to deliver products that meet global quality standards. We continuously strive to innovate, improve, and create long-lasting partnerships with clients across the world
+    </p>
+
+    <p>
+      As we move forward, our vision is to strengthen our presence in the global apparel industry while staying true to the values that have defined our company since its inception. We sincerely thank our customers, business partners, and dedicated team for their continued trust and support.
+    </p>
+
+    <p>
+      We look forward to growing together and creating a successful future.
+    </p>
+
+  </div>
+
+  <button
+    type="button"
+    className="toggle-message-btn"
+    onClick={() => toggleMessage("owner2")}
+  >
+    {expandedMessages.owner2 ? "Read Less ↑" : "See Full Message ↓"}
+  </button>
+
+  <h4>
+  Ramesh Sharma
+Owner, Shree Dayal Fashions LLP
+  </h4>
+
+</div>
+
+        </div>   
         {/* ================= MANUFACTURING ================= */}
 
         <div className="section-heading">
@@ -329,7 +436,12 @@ return(
 
         </div>
 
-        <div className="capability-grid">
+        <div
+  className="capability-slider"
+  ref={sliderRef}
+  onScroll={handleSliderScroll}
+>
+  <div className="capability-grid">
                       {capabilities.map((item) => (
 
             <div
@@ -365,6 +477,17 @@ return(
           ))}
 
         </div>
+       
+
+         </div>
+      <div className="slider-dots">
+  {[0,1,2,3,4].map((i)=>(
+    <span
+      key={i}
+      className={`dot ${activeDot===i ? "active" : ""}`}
+    />
+  ))}
+</div>
 
         {/* ================= INFRASTRUCTURE ================= */}
 
@@ -442,9 +565,7 @@ return(
                      {values.map((item, index) => (
 
 <div
-  className={`value-row ${
-    index === 0 ? "active-row" : ""
-  }`}
+  className="value-row"
   key={item.number}
 >
 
@@ -503,6 +624,7 @@ return(
 <WhyChooseUs />
        
         </div>
+       
         <style jsx>{`
         .about-page{
   background:#FFFEFB;
@@ -616,24 +738,25 @@ return(
 
 .message-card{
   display:grid;
-  grid-template-columns:240px 1fr;
-  gap:42px;
+  grid-template-columns:440px 1fr;
+  gap:56px;
   align-items:start;
   margin-bottom:70px;
 }
 
 .message-image{
   position:relative;
-  width:220px;
-  height:285px;
-  border-radius:12px;
+  width:440px;
+  height:360px;
+  border-radius:14px;
   overflow:hidden;
   background:#f5f5f5;
+  flex-shrink:0;
 }
 .person-image{
   object-fit:cover;
+  object-position:top center;
 }
-
 .message-content h2{
   margin:0 0 26px;
   font-size:26px;
@@ -668,6 +791,14 @@ return(
   margin-top:6px;
   font-size:14px;
   color:#111;
+}
+
+.message-hidden{
+  display:block;
+}
+
+.toggle-message-btn{
+  display:none;
 }
 
 /* ================= SECTION ================= */
@@ -841,7 +972,12 @@ return(
   line-height:1.8;
   color:#333;
 }
-  .active-row{
+  .value-row{
+  transition: background .3s ease;
+  cursor: pointer;
+}
+
+.value-row:hover{
   background:#E6FFCF;
 }
 
@@ -893,6 +1029,23 @@ return(
 .bottom-divider{
   border-bottom:1px solid #D8D8D8;
 }
+  .slider-dots{
+  display:none;
+}
+
+.slider-dots .dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#D5D5D5;
+  transition:.3s ease;
+}
+
+.slider-dots .dot.active{
+  width:24px;
+  border-radius:20px;
+  background:#649933;
+}
 
 /* ================= RESPONSIVE ================= */
 
@@ -908,13 +1061,13 @@ return(
 }
 
 .message-card{
-  grid-template-columns:220px 1fr;
-  gap:34px;
+  grid-template-columns:260px 1fr;
+  gap:42px;
 }
 
 .message-image{
-  width:200px;
-  height:260px;
+  width:240px;
+  height:320px;
 }
 
 }
@@ -994,18 +1147,20 @@ return(
 /* Mission */
 
 .mission-vision{
-  grid-template-columns:1fr;
-  gap:45px;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.mission,
+.vision{
+  padding:24px 18px;
+  border:none;
+  background:#F9FBF4;
+  border-radius:16px;
 }
 
 .vision{
-  padding:45px 0 0;
-  border-left:none;
-  border-top:1px solid #D9D9D9;
-}
-
-.mission{
-  padding-right:0;
+  border:none;
 }
 
 .mission h2,
@@ -1032,6 +1187,7 @@ return(
 .infra-left h2{
   font-size:42px;
 }
+ 
 
 }
 
@@ -1058,39 +1214,52 @@ return(
 
 /* Manufacturing */
 
-.capability-grid{
-  grid-template-columns:repeat(3,1fr);
-  column-gap:8px;
-  row-gap:28px;
+.capability-slider{
   width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  touch-action:pan-x;
+}
+
+.capability-slider::-webkit-scrollbar{
+  display:none;
+}
+
+.capability-grid{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:16px;
+  width:max-content;
+  min-width:100%;
+  padding:0;
+  margin-bottom:0;
 }
 
 .capability-card{
-  width:100%;
-  align-items:flex-start;
+  flex:0 0 110px;
+  width:110px;
+  text-align:center;
 }
 
 .capability-image{
-  width:100%;
-  max-width:none;
-  aspect-ratio:1;
-  margin:0;
+  width:110px;
+  height:110px;
 }
 
 .capability-content{
-  width:100%;
-  max-width:none;
-  padding-top:12px;
-  text-align:left;
+  padding-top:10px;
 }
 
 .capability-content h3{
-  font-size:14px;
+  font-size:12px;
+  line-height:1.4;
+  margin-bottom:0;
 }
 
 .capability-content p{
-  font-size:12px;
-  line-height:1.7;
+  display:none;
 }
 
 /* Values */
@@ -1120,6 +1289,12 @@ return(
 .values-section{
   margin-bottom:60px;
 }
+  .message-image{
+  width:100%;
+  height:380px;
+  margin:0;
+  border-radius:16px;
+}
 
 .hero,
 .who-section{
@@ -1138,18 +1313,66 @@ return(
   line-height:1.7;
 }
   .mission-vision{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
   margin-top:60px;
+  margin-bottom:60px;
+}
+
+.mission,
+.vision{
+  padding:20px 16px;
+  background:#F9FBF4;
+  border-radius:16px;
+  border:1px solid #E6EEDC;
 }
 
 .mission h2,
 .vision h2{
-  font-size:28px;
+  font-size:20px;
+  margin-bottom:12px;
 }
 
 .mission p,
 .vision p{
-  font-size:14px;
-  line-height:1.8;
+  font-size:13px;
+  line-height:1.7;
+}
+  .message-preview{
+  display:block;
+}
+
+.message-hidden{
+  display:none;
+  margin-top:12px;
+}
+
+.message-hidden.open{
+  display:block;
+}
+
+.toggle-message-btn{
+  display:inline-block;
+  background:none;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  color:#649933;
+  font-size:15px;
+  font-weight:600;
+  margin:12px 0;
+}
+  .value-row:active{
+  background:#E6FFCF;
+}
+.slider-dots{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:28px 0 28px;
+  padding:0;
 }
 
 }
@@ -1173,34 +1396,17 @@ return(
 
 /* Manufacturing */
 
-.capability-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px 10px;
-}
-
 .capability-card{
-  align-items:center;
+  width:100px;
 }
 
 .capability-image{
-  width:100%;
-  max-width:85px;
-  margin:auto;
-}
-
-.capability-content{
-  width:100%;
-  max-width:85px;
+  width:100px;
+  height:100px;
 }
 
 .capability-content h3{
-  font-size:13px;
-  line-height:1.4;
-}
-
-.capability-content p{
   font-size:11px;
-  line-height:1.6;
 }
 
 /* Typography */
@@ -1217,8 +1423,8 @@ return(
 }
 
 .message-image{
-  width:180px;
-  height:230px;
+  width:100%;
+  height:320px;
 }
   .infra-left h2{
   font-size:28px;
@@ -1233,15 +1439,27 @@ return(
   font-size:13px;
   margin-bottom:10px;
 }
-  .mission h2,
+ .mission-vision{
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.mission,
+.vision{
+  padding:16px 12px;
+  border-radius:14px;
+}
+
+.mission h2,
 .vision h2{
-  font-size:24px;
+  font-size:17px;
+  margin-bottom:10px;
 }
 
 .mission p,
 .vision p{
-  font-size:13px;
-  line-height:1.8;
+  font-size:12px;
+  line-height:1.6;
 }
 
 }

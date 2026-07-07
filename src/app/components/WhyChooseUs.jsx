@@ -201,10 +201,9 @@ export default function WhyChooseUs() {
             margin-bottom: 40px;
           }
 
-          .grid {
-            grid-template-columns: 1fr;
-             border:none !important;
-          }
+        .grid {
+  grid-template-columns: repeat(2, 1fr);
+}
 
           .card {
             min-height: auto;
@@ -229,6 +228,10 @@ export default function WhyChooseUs() {
           p {
             font-size: 14px;
           }
+            .card:nth-child(5),
+.card:nth-child(6) {
+  border-bottom: none !important;
+}
         }
       `}</style>
     </section>

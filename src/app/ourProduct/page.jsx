@@ -18,7 +18,7 @@ export const products = [
     image: "/25.png",
     name: "Floral Summer Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ export const products = [
     image: "/25.png",
     name: "Printed Cotton Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+  
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ export const products = [
     image: "/25.png",
     name: "Rayon Printed Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ export const products = [
     image: "/25.png",
     name: "Designer Maxi Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+
   },
   {
     id: 5,
@@ -50,7 +50,7 @@ export const products = [
     image: "/25.png",
     name: "Casual Printed Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+
   },
   {
     id: 6,
@@ -58,7 +58,7 @@ export const products = [
     image: "/25.png",
     name: "Boho Dress",
     category: "Women's Dresses",
-    price: "£4.90 each | MOQ: 10 pieces",
+
   },
 ];
 
@@ -130,7 +130,7 @@ const handleToggleEnquiry = (product) => {
 
                 <p className="category">{item.category}</p>
 
-                <p className="price">{item.price}</p>
+              
 <button
   onClick={() => handleToggleEnquiry(item)}
   style={

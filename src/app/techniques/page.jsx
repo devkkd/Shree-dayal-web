@@ -1,6 +1,5 @@
 "use client";
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
@@ -13,118 +12,198 @@ const plusJakarta = Plus_Jakarta_Sans({
 const techniques = [
   {
     id: 1,
-    image: "/techniques/1.png",
-    title: "Handblock",
+    slug: "shiffily-work",
+    image: "/crafts/12.png",
+    title: "Shiffily Work",
     paragraphs: [
       [
-        "Handblock printing is one of India's oldest and most celebrated textile arts, and Jaipur is its spiritual home.",
-        "Each design is transferred onto hand-carved wooden blocks by master craftsmen, then dipped into natural or AZO-",
-        "free dyes and hand-stamped onto fabric repeat by repeat, building rich layered patterns with warmth and character",
-        "that no machine can replicate."
+        "Schiffli work is one of the finest embroidery techniques, admired for its delicate cutwork patterns and elegant lace-like appearance.",
+        "Using advanced Schiffli embroidery machines, intricate floral, geometric, and ornamental designs are stitched with exceptional precision.",
+        "This technique creates lightweight garments with a luxurious handcrafted look while maintaining consistency across bulk production."
       ],
       [
-        "Our handblock range also encompasses Dabu, a traditional Rajasthani mud-resist technique where a paste of clay,",
-        "lime, and gum is block-applied, the fabric dusted in sawdust to set the resist, then immersed in natural dye baths to",
-        "create bold negative-space patterns of extraordinary depth and organic beauty.",
-        "",
-        "Every Handblock and Dabu-printed garment carries the beautiful, slight irregularities that are the signature of authentic",
-        "handcraft — a quality that premium international buyers prize above all."
+        "Our Schiffli collection is developed on premium cotton, rayon, viscose, linen, and blended fabrics suitable for dresses, tops, kurtis, kaftans, and resort wear.",
+        "Every design undergoes strict quality inspection to ensure clean embroidery, perfect cutwork, and export-quality finishing that meets international buyer expectations."
       ]
     ]
   },
+
   {
     id: 2,
-    image: "/techniques/2.png",
-    title: "Print",
+    slug: "stone-wash",
+    image: "/crafts/13.png",
+    title: "Stone Wash",
     paragraphs: [
       [
-        "Our screen printing process uses fine mesh screens one per colour to push reactive dyes or pigment inks precisely",
-        "onto fabric, producing crisp, highly saturated designs with excellent consistency across large production runs."
+        "Stone wash is a specialized garment finishing process that gives fabric a naturally faded appearance with exceptional softness.",
+        "The treatment enhances comfort while creating a stylish vintage effect that remains popular across global fashion collections.",
+        "Every garment achieves a relaxed texture without compromising durability or fabric strength."
       ],
       [
-        "Ideal for bold geometric patterns, florals, and graphic motifs, screen printing delivers vivid, reproducible results at",
-        "scale. All inks are tested for OEKO-TEX compliance and are widely used across our kaftans, dresses, and tops",
-        "collections where colour vibrancy and batch-to-batch consistency are essential."
+        "Our stone-washed garments are processed using carefully controlled washing techniques to ensure uniform colour variation and premium hand feel.",
+        "Ideal for casual wear, resort collections, and contemporary fashion, this finish delivers a timeless look appreciated by international brands and retailers."
       ]
     ]
   },
+
   {
     id: 3,
-    image: "/techniques/3.png",
-    title: "Solid",
+    slug: "procion-technique-print",
+    image: "/crafts/14.png",
+    title: "Procion Technique Print",
     paragraphs: [
       [
-        "Plain-dyed solid garments form a core part of our export range, offering the clean, versatile foundation that buyers",
-        "across every market require.",
-        "We work with reactive, pigment, and vat dyes across our full fabric range including cotton, rayon, poly georgette,",
-        "crepe, and knits to achieve rich, even, wash-fast colour in a complete commercial palette."
+        "Procion printing uses high-performance fibre reactive dyes that penetrate deep into the fabric, producing exceptionally vibrant colours and sharp designs.",
+        "This advanced printing technique offers excellent wash fastness, colour consistency, and long-lasting performance on natural fabrics.",
+        "The process is especially suitable for premium cotton and rayon garments requiring superior print quality."
       ],
       [
-        "Solids are ideal for buyers building co-ordinated collections, seeking embellishment base garments, or supplying",
-        "customers who prefer understated, timeless fashion. Our dyeing partners and in-house quality checks ensure",
-        "consistent colour standards across every bulk order."
+        "Our Procion printing facility creates fashion-forward patterns, florals, ethnic motifs, and custom artworks for export collections.",
+        "Every production batch is carefully monitored to maintain colour accuracy and international quality standards demanded by leading global buyers."
       ]
     ]
   },
+
   {
     id: 4,
-    image: "/techniques/4.png",
-    title: "Digital Print",
+    slug: "patch-work",
+    image: "/crafts/16.png",
+    title: "Patch Work",
     paragraphs: [
       [
-        "Our digital printing unit delivers photographic-quality, full-colour prints directly onto fabric with extraordinary detail",
-        "and precision.",
-        "Ideal for complex multi-colour designs, custom artwork, and small to medium production runs requiring fast",
-        "turnaround."
+        "Patch work combines carefully selected fabric pieces into beautifully crafted garments featuring unique textures, colours, and artistic patterns.",
+        "Each patch is precisely stitched to create visually striking designs while ensuring excellent durability and premium finishing.",
+        "The handcrafted appearance makes every garment distinctive and fashionable."
       ],
       [
-        "We handle silk, georgette, crepe, and polyester fabrics with sublimation and reactive dyes that are wash-fast, light-",
-        "fast, and export-market safe."
+        "Our patch work collections are widely used for dresses, jackets, tops, kaftans, and boutique fashion pieces.",
+        "Combining traditional craftsmanship with modern production techniques, we deliver export-quality garments that stand out for their creativity and refined detailing."
       ]
     ]
   },
+
   {
     id: 5,
-    image: "/techniques/5.png",
-    title: "Embroidery",
+    slug: "ombre-technique",
+    image: "/crafts/15.png",
+    title: "Ombre Technique",
     paragraphs: [
       [
-        "Embroidery is one of the most expressive elements of Indian garment craft, and we offer the full spectrum from",
-        "delicate hand embroidery to precision machine embroidery to meet the diverse needs of international buyers."
+        "The Ombre technique creates a smooth transition between shades, producing elegant colour gradients that add depth and sophistication to every garment.",
+        "Using carefully controlled dyeing methods, colours blend seamlessly from light to dark, creating a soft and contemporary visual appeal.",
+        "This technique is highly popular in resort wear, casual fashion, and premium women's collections."
       ],
       [
-        "Our hand embroidery includes the celebrated Chikan tradition, executed entirely by hand in fine thread on sheer fabrics",
-        "using over thirty distinct stitches, producing embroidery of exceptional refinement prized in boutique markets across",
-        "the Middle East, UK, USA, and South Asian diaspora communities."
-      ],
-      [
-        "Our computerised multi-head embroidery machines complement this by producing complex geometric patterns,",
-        "floral motifs, brand logos, and decorative borders with precision and repeatability across bulk production runs."
-      ],
-      [
-        "We also offer beadwork, sequin application, and Adda work for garments requiring premium hand-applied",
-        "embellishment. Whether your collection calls for a subtle tonal detail or a bold statement piece, our embroidery team",
-        "delivers quality at every level."
+        "Our Ombre garments are crafted on cotton, rayon, georgette, chiffon, and other lightweight fabrics using high-quality, export-grade dyes.",
+        "Each piece is carefully finished to ensure uniform colour blending, excellent wash fastness, and the premium quality expected by international buyers."
       ]
     ]
   },
+
   {
     id: 6,
-    image: "/techniques/6.png",
-    title: "Tie & Dye",
+    slug: "machine-embroidery",
+    image: "/crafts/17.png",
+    title: "Machine Embroidery",
     paragraphs: [
       [
-        "Tie & Dye is one of Rajasthan's most iconic textile traditions, producing the distinctive multi-colour burst and gradient",
-        "patterns beloved in global resort, bohemian, and artisan fashion markets."
+        "Machine embroidery combines modern technology with creative craftsmanship to produce intricate patterns with outstanding precision and consistency.",
+        "Advanced computerized embroidery machines create floral motifs, geometric designs, borders, and decorative embellishments with exceptional accuracy.",
+        "The process ensures uniform quality across large production quantities while maintaining fine detailing."
       ],
       [
-        "Fabric is gathered, folded, pleated, or bound with thread in precise patterns before being immersed in dye baths the",
-        "tied areas resist the dye, creating the characteristic halo effects, circles, stripes, and abstract patterns that make every",
-        "piece uniquely individual."
+        "Suitable for dresses, kurtis, tops, kaftans, and contemporary fashion garments, our machine embroidery delivers premium finishes that meet global export standards.",
+        "Every embroidered garment undergoes strict quality inspection to ensure flawless stitching, clean finishing, and long-lasting durability."
+      ]
+    ]
+  },
+
+  {
+    id: 7,
+    slug: "hand-work",
+    image: "/crafts/18.png",
+    title: "Hand Work",
+    paragraphs: [
+      [
+        "Our hand work reflects the beauty of traditional Indian craftsmanship, where skilled artisans carefully create decorative embellishments by hand.",
+        "Techniques such as beadwork, sequins, mirror work, thread work, and decorative stitching add unique texture and elegance to every garment.",
+        "Each handcrafted piece carries its own artistic character and premium appeal."
       ],
       [
-        "We offer a broad palette of tie & dye combinations across our dresses, kaftans, blouses, and beach cover-up ranges,",
-        "using skin-safe, wash-fast dyes suitable for export to all major international markets."
+        "Hand work is widely used across luxury dresses, festive collections, designer kurtis, kaftans, and boutique fashion garments.",
+        "Every embellishment is applied with precision, ensuring exceptional craftsmanship, durability, and the high-quality finish demanded by international fashion buyers."
+      ]
+    ]
+  },
+
+  {
+    id: 8,
+    slug: "hand-painting",
+    image: "/crafts/19.png",
+    title: "Hand Painting",
+    paragraphs: [
+      [
+        "Hand painting transforms garments into wearable works of art through individually painted floral, abstract, and traditional motifs.",
+        "Every design is carefully created by experienced artists, ensuring that no two garments are exactly alike.",
+        "This artistic process adds exclusivity, creativity, and timeless elegance to premium fashion collections."
+      ],
+      [
+        "We use premium-quality textile colours that provide vibrant shades, excellent durability, and long-lasting performance.",
+        "Our hand-painted garments are especially popular in boutique fashion, resort wear, designer collections, and luxury export markets."
+      ]
+    ]
+  },
+
+  {
+    id: 9,
+    slug: "hand-embroidery",
+    image: "/crafts/20.png",
+    title: "Hand Embroidery",
+    paragraphs: [
+      [
+        "Hand embroidery is a timeless craft that showcases the skill and precision of experienced artisans through intricate needlework and fine detailing.",
+        "Every stitch is carefully executed by hand, creating elegant floral motifs, traditional patterns, and decorative embellishments with exceptional craftsmanship.",
+        "The handcrafted finish gives each garment a unique identity and luxurious appeal."
+      ],
+      [
+        "Our hand embroidery is widely used across premium dresses, kurtis, kaftans, tops, and occasion wear collections.",
+        "Every embroidered garment undergoes detailed quality inspection to ensure flawless finishing, durability, and export-quality standards appreciated by buyers worldwide."
+      ]
+    ]
+  },
+
+  {
+    id: 10,
+    slug: "discharge-print",
+    image: "/crafts/22.png",
+    title: "Discharge Print",
+    paragraphs: [
+      [
+        "Discharge printing is a specialized technique where the original fabric colour is selectively removed to create soft, vibrant patterns with exceptional clarity.",
+        "Unlike surface printing, this process produces designs that become part of the fabric, resulting in a smooth texture and long-lasting finish.",
+        "The technique is ideal for premium garments requiring rich contrast without compromising fabric softness."
+      ],
+      [
+        "Our discharge prints are developed using export-grade chemicals and environmentally responsible processes that ensure excellent wash fastness and colour consistency.",
+        "This technique is widely used for fashion dresses, tops, shirts, and contemporary collections designed for international markets."
+      ]
+    ]
+  },
+
+  {
+    id: 11,
+    slug: "cord-embroidery",
+    image: "/crafts/21.png",
+    title: "Cord Embroidery",
+    paragraphs: [
+      [
+        "Cord embroidery enhances garments with raised decorative cords stitched into intricate floral, geometric, and ornamental patterns.",
+        "The dimensional texture creates a rich handcrafted appearance, adding elegance and sophistication to premium fashion collections.",
+        "This technique beautifully combines traditional craftsmanship with modern design aesthetics."
+      ],
+      [
+        "Our cord embroidery is applied to dresses, kaftans, jackets, kurtis, and luxury garments requiring bold surface detailing.",
+        "Every piece is carefully finished to ensure clean stitching, perfect cord placement, and the premium quality expected by global fashion brands and retailers."
       ]
     ]
   }
@@ -155,7 +234,18 @@ const faqs = [
 
 export default function CraftTechniques() {
   const [open, setOpen] = useState(0);
+const [isMobile, setIsMobile] = useState(false);
 
+useEffect(() => {
+  const checkMobile = () => {
+    setIsMobile(window.innerWidth <= 768);
+  };
+
+  checkMobile();
+  window.addEventListener("resize", checkMobile);
+
+  return () => window.removeEventListener("resize", checkMobile);
+}, []);
   return (
     <section className={`craft-page ${plusJakarta.className}`}>
       <div className="container">
@@ -209,19 +299,21 @@ export default function CraftTechniques() {
               <div className="technique-content">
                 <h2>{item.title}</h2>
 
-                {item.paragraphs.map((paragraph, index) => (
-                  <p key={index}>
-                    {paragraph.map((line, i) => (
-                      <span key={i}>
-                        {line}
-                        {i !== paragraph.length - 1 && line !== "" && <br />}
-                      </span>
-                    ))}
-                  </p>
-                ))}
+               {(isMobile ? item.paragraphs.slice(0, 1) : item.paragraphs).map(
+  (paragraph, index) => (
+    <p key={index}>
+      {paragraph.map((line, i) => (
+        <span key={i}>
+          {line}
+          {i !== paragraph.length - 1 && line !== "" && <br />}
+        </span>
+      ))}
+    </p>
+  )
+)}
 
                <Link
-  href="/ourProduct"
+  href={`/techniques/${item.slug}`}
   style={{
     display: "inline-flex",
     alignItems: "center",
@@ -248,7 +340,7 @@ export default function CraftTechniques() {
     userSelect: "none",
   }}
 >
-  SEE ALL PRODUCTS →
+  SEE FULL DETAILS →
 </Link>
               </div>
             </div>
@@ -794,6 +886,10 @@ export default function CraftTechniques() {
             font-size: 13px;
             line-height: 1.8;
           }
+            .technique-content p:not(:first-of-type){
+  display:none;
+}
+
         }
 
         /* ================= 480px ================= */

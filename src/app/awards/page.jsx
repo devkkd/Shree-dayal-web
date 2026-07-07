@@ -28,6 +28,15 @@ const certificates = [
     ],
   },
 ];
+const awards = [
+  "/award/1.png",
+  "/award/2.png",
+  "/award/3.png",
+  "/award/4.png",
+  "/award/5.png",
+  "/award/6.png",
+  "/award/7.png",
+];
 
 export default function AwardsPage() {
   return (
@@ -96,6 +105,47 @@ export default function AwardsPage() {
               </p>
             </div>
           </div>
+          {/* ================= Awards ================= */}
+
+<div className="awards-section">
+
+<div className="award-heading">
+
+  <span className="award-subtitle">
+    AWARDS & RECOGNITION
+  </span>
+
+  <h2 className="award-title">
+    Industry Awards & Achievements
+  </h2>
+
+  <p className="award-description">
+    Every award reflects our unwavering commitment to exceptional
+    craftsmanship, innovation, quality manufacturing and industry
+    excellence earned through years of dedication.
+  </p>
+
+</div>
+
+ <div className="award-slider">
+
+  <div className="award-track">
+    {[...awards, ...awards].map((img, index) => (
+      <div className="award-card" key={index}>
+        <Image
+          src={img}
+          alt={`Award ${index + 1}`}
+          width={220}
+          height={260}
+          className="award-image"
+        />
+      </div>
+    ))}
+  </div>
+
+</div>
+
+</div>
 
           <div className="certificate-wrapper">
             <div className="certificate-grid">
@@ -186,6 +236,7 @@ export default function AwardsPage() {
             </div>
 
             <div className="bottom-border"></div>
+            
           </div>
         </div>
 
@@ -290,7 +341,120 @@ export default function AwardsPage() {
             margin-top: 90px;
             border-bottom: 1px solid #d9d9d9;
           }
+            .award-slider{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  margin-top:50px;
+}
 
+.award-track{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  width:max-content;
+  animation:awardScroll 35s linear infinite;
+}
+
+.award-slider:hover .award-track{
+  animation-play-state:paused;
+}
+
+.award-card{
+  flex:0 0 auto;
+}
+
+.award-image{
+  width:170px;
+  height:220px;
+  object-fit:contain;
+  display:block;
+}
+  .awards-section{
+  margin:90px 0;
+}
+
+.award-heading{
+  text-align:center;
+  max-width:850px;
+  margin:0 auto 50px;
+}
+
+.award-subtitle{
+  display:inline-block;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:5px;
+  color:#649933;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.award-title{
+  margin:0;
+  font-size:28px;
+  font-weight:500;
+  line-height:1.2;
+  color:#111;
+}
+
+.award-description{
+  margin:22px auto 0;
+  max-width:760px;
+  font-size:15px;
+  line-height:1.9;
+  color:#555;
+}
+@keyframes awardScroll{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+
+}
+  @media(max-width:992px){
+
+.award-track{
+gap:22px;
+}
+
+.award-image{
+width:150px;
+height:200px;
+}
+
+}
+
+@media(max-width:768px){
+
+.award-track{
+gap:18px;
+animation-duration:22s;
+}
+
+.award-image{
+width:115px;
+height:150px;
+}
+
+}
+
+@media(max-width:480px){
+
+.award-track{
+gap:14px;
+}
+
+.award-image{
+width:95px;
+height:130px;
+}
+
+}
           /* ================= RESPONSIVE ================= */
           @media (max-width: 992px) {
             .certificate-grid {

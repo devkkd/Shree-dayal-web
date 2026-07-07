@@ -1,12 +1,37 @@
 "use client";
 
 import { Plus_Jakarta_Sans } from "next/font/google";
-
+import { motion } from "framer-motion";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
+function AnimatedText({ children, className, baseDelay = 0 }) {
+  const words = children.split(" ");
+
+  return (
+    <p className={className}>
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+   initial={{ color: "#8F8F8F" }}
+animate={{ color: "#151515" }}
+          transition={{
+            duration: 0.35,
+           delay: baseDelay + i * 0.05,
+          }}
+          style={{
+            display: "inline-block",
+            marginRight: "6px",
+          }}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </p>
+  );
+}
 export default function WelcomeSection() {
   return (
     <section className={`welcome-section ${plusJakarta.className}`}>
@@ -18,32 +43,32 @@ export default function WelcomeSection() {
 
         <div className="content-wrap">
 
-          <p className="primary-text">
-            Your trusted sourcing partner for premium women’s readymade garments,
-            manufactured at the heart of India’s fashion capital, Jaipur.
-            <br />
-            Since our establishment in 1993, we have built a reputation as a
-            leading manufacturer, wholesaler, and exporter
-            <br />
-            of ladies fashion wear, serving wholesale importers, distributors,
-            and retail buyers across the globe from our
-            <br />
-            50,000 sq ft state of the art factory in Sitapura’s Riico
-            Industrial Area.
-          </p>
+     <div className="primary-wrapper">
+  <AnimatedText
+    className="primary-text"
+    baseDelay={0}
+  >
+    Your trusted sourcing partner for premium women’s readymade garments,
+    manufactured at the heart of India’s fashion capital, Jaipur.
+    Since our establishment in 1993, we have built a reputation as a leading
+    manufacturer, wholesaler, and exporter of ladies fashion wear, serving
+    wholesale importers, distributors, and retail buyers across the globe from
+    our 50,000 sq ft state of the art factory in Sitapura’s Riico Industrial Area.
+  </AnimatedText>
+</div>
 
-          <p className="secondary-text">
-            With a monthly production capacity of 60,000 pieces per month and
-            over three decades of manufacturing
-            <br />
-            excellence under the leadership of our Chairman, Mr. Sitaram Sharma,
-            we combine the timeless craft traditions
-            <br />
-            of Jaipur with modern production technology to deliver export-quality
-            garments at competitive wholesale
-            <br />
-            prices.
-          </p>
+<div className="secondary-wrapper">
+  <AnimatedText
+    className="secondary-text"
+    baseDelay={5}
+  >
+    With a monthly production capacity of 60,000 pieces per month and over three
+    decades of manufacturing excellence under the leadership of our Chairman,
+    Mr. Sitaram Sharma, we combine the timeless craft traditions of Jaipur with
+    modern production technology to deliver export-quality garments at
+    competitive wholesale prices.
+  </AnimatedText>
+</div>
 
         </div>
       </div>
@@ -79,6 +104,7 @@ export default function WelcomeSection() {
           font-weight: 600;
           color: #0e0e0e;
           margin-bottom: 42px;
+          display:block;
         }
 
         .secondary-text {
@@ -86,7 +112,15 @@ export default function WelcomeSection() {
           line-height: 1.75;
           font-weight: 500;
           color: #bcc1ae;
+          display:block;
         }
+          .primary-wrapper{
+  margin-bottom:60px;
+}
+
+.secondary-wrapper{
+  margin-bottom:0;
+}
 
         /* Laptop */
         @media (max-width: 1200px) {
@@ -117,10 +151,7 @@ export default function WelcomeSection() {
             line-height: 1.7;
           }
 
-          .primary-text br,
-          .secondary-text br {
-            display: none;
-          }
+          
         }
 
         /* Mobile */
@@ -144,6 +175,18 @@ export default function WelcomeSection() {
             font-size: 15px;
             line-height: 1.8;
           }
+            .primary-wrapper{
+  margin-bottom:40px;
+}
+  .primary-text,
+.secondary-text{
+  text-align:justify;
+  text-align-last:center;
+}
+  .primary-text,
+.secondary-text{
+  text-align:justify;
+}
         }
 
         /* Small Mobile */

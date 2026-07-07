@@ -13,7 +13,7 @@ const processData = [
     {
         step: "Step 1",
         title: "Design & Sampling",
-        image: "/process/1.png",
+        image: "/process/22.png",
         paragraphs: [
             "Our design process begins with our in-house design team developing new styles in line with the latest international trend forecasting.",
 
@@ -26,7 +26,7 @@ const processData = [
     {
         step: "Step 2",
         title: "Fabric & Accessories Sourcing",
-        image: "/process/2.png",
+        image: "/process/19.png",
         paragraphs: [
             "All fabrics spanning woven and knitted, cotton, rayon blends, poly chiffon, georgette, crepes, and more are sourced from trusted suppliers and stored in our organised in-house fabric store.",
 
@@ -37,7 +37,7 @@ const processData = [
     {
         step: "Step 3",
         title: "Cutting",
-        image: "/process/3.png",
+        image: "/process/18.png",
         paragraphs: [
             "Fabric spreading and cutting is performed in our dedicated cutting division using 4 fabric cutting machines, operated by skilled cutters who ensure accurate cut panels with minimal wastage.",
 
@@ -48,7 +48,7 @@ const processData = [
     {
         step: "Step 4",
         title: "Stitching",
-        image: "/process/4.png",
+        image: "/process/16.png",
         paragraphs: [
             "Our stitching floor is equipped with 300 single needle machines, 20 overlock, attaching machines, button hole machines, fusing machines, 2 heavy duty machines, and 4 suction irons—supported by electric trimming machines powered by generator floor managers.",
 
@@ -59,7 +59,7 @@ const processData = [
     {
         step: "Step 5",
         title: "Embroidery & Embellishment",
-        image: "/process/5.png",
+        image: "/process/15.png",
         paragraphs: [
             "Our dedicated embroidery unit houses computerised multi-head embroidery machines capable of producing consistent, high-quality embroidered motifs across large production runs.",
 
@@ -70,7 +70,7 @@ const processData = [
     {
         step: "Step 6",
         title: "Thread Cutting & Finishing",
-        image: "/process/6.png",
+        image: "/process/14.png",
         paragraphs: [
             "Following stitching and embellishment, all garments pass through our thread-cutting and finishing division where loose threads are trimmed, seams are inspected, and every finishing detail is completed to specification.",
 
@@ -81,7 +81,7 @@ const processData = [
     {
         step: "Step 7",
         title: "Checking & Spotting",
-        image: "/process/7.png",
+        image: "/process/13.png",
         paragraphs: [
             "Our dedicated checking and spotting division inspects every garment against buyer specification for stitch quality, measurement accuracy, print and embroidery standards, and overall finish.",
 
@@ -93,7 +93,7 @@ const processData = [
     {
         step: "Step 8",
         title: "Press & Packing",
-        image: "/process/8.png",
+        image: "/process/10.png",
         paragraphs: [
             "Garments are pressed to a high standard using 12 steam irons and 2 flat folding machines, then packed according to buyer specifications whether individually polybagged, hanger packed, or bulk carton packed.",
 
@@ -104,7 +104,7 @@ const processData = [
     {
         step: "Step 9",
         title: "Needle Detector & Dispatch",
-        image: "/process/9.png",
+        image: "/process/12.png",
         paragraphs: [
             "Every garment passes through our needle detector machine before final dispatch as the final quality check. The machine detects even the smallest metallic fragments to ensure it is free from hidden products.",
 
@@ -539,7 +539,7 @@ line-height:1.8;
 }
 
 .bottom-border{
-margin-top:50px;
+  display:none;
 }
 
 }
@@ -575,7 +575,7 @@ line-height:1.7;
 }
 
 .bottom-border{
-margin-top:40px;
+  display:none;
 }
 
 }

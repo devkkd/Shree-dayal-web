@@ -49,6 +49,16 @@ const HamburgerIcon = () => (
 // ─── Announcement Bar ─────────────────────────────────────────────────────────
 
 function AnnouncementBar() {
+  const [isMobile,setIsMobile]=useState(false);
+
+useEffect(()=>{
+const resize=()=>{
+setIsMobile(window.innerWidth<=768);
+}
+resize();
+window.addEventListener("resize",resize);
+return()=>window.removeEventListener("resize",resize);
+},[]);
   return (
     <div className="announcement-bar">
       <button className="ann-btn" aria-label="Previous">
@@ -97,8 +107,8 @@ function MobileDrawer({ open, onClose }) {
             <Image
               src="/headerlogo.png"
               alt="Shree Dayal Fashions LLP Logo"
-              width={240}
-              height={240}
+              width={150}
+              height={150}
               style={{ objectFit: "contain" }}
             />
           </Link>
@@ -197,6 +207,16 @@ export default function Header() {
   const [enquiryCount, setEnquiryCount] = useState(0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [dropdownTimeout, setDropdownTimeout] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const resize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
 
   useEffect(() => {
     const updateCount = () => {
@@ -508,7 +528,8 @@ export default function Header() {
           top: 0;
           left: 0;
           height: 100%;
-          width: 280px;
+          width:300px;
+max-width:85%;
           background: #fff;
           z-index: 999;
           transform: translateX(-100%);
@@ -673,9 +694,14 @@ export default function Header() {
         @media (max-width: 768px) {
           .site-header {
             padding: 0 16px;
-            height: 64px;
+            height:58px;
+padding:0 14px;
             gap: 12px;
             justify-content: space-between;
+            /* anchor point so the mobile search bar can dock exactly
+               under the header, regardless of header height at each
+               breakpoint (58px here, 60px under 480px below) */
+            position: relative;
           }
 
           /* Hide desktop search & nav */
@@ -688,17 +714,35 @@ export default function Header() {
           }
 
           /* Show hamburger & search toggle */
-          .hamburger-btn,
-          .search-toggle-btn {
-            display: flex;
-          }
+         .hamburger-btn{
+width:38px;
+height:38px;
+border-radius:50%;
+background:#F7F7F7;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.search-toggle-btn{
+width:38px;
+height:38px;
+border-radius:50%;
+background:#F7F7F7;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
 
           /* Logo smaller */
           .logo-wrap {
-            flex: 1;
-            justify-content: center;
-            gap: 6px;
-          }
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
           /* Mobile drawer visible */
           .drawer-overlay {
@@ -759,10 +803,16 @@ export default function Header() {
             padding: 0 16px;
           }
 
+          /* Dock the search bar to the header's own bottom edge
+             instead of a hardcoded pixel value, so it lines up
+             correctly whether the header is 58px or 60px tall. The
+             !important is needed only to beat the inline style on
+             this element, and only applies inside this mobile
+             media query, so desktop is unaffected. */
           .search-box-mobile.active {
             display: flex;
-            position: fixed;
-            top: 57px;
+            position: absolute !important;
+            top: 100% !important;
             left: 0;
             right: 0;
             width: 100%;
@@ -874,19 +924,19 @@ export default function Header() {
 
           {/* Centered Logo */}
           <Link href="/" className="logo-wrap">
-            <Image
-              src="/logo2.png"
-              alt="Shree Dayal Fashions LLP"
-              width={500}
-              height={200}
-              style={{
-                objectFit: "contain",
-                width: "auto",
-                height: "60px",
-                maxWidth: "320px",
-              }}
-              priority
-            />
+           <Image
+  src="/logo2.png"
+  alt="Shree Dayal Fashions LLP"
+  width={500}
+  height={200}
+  style={{
+    objectFit: "contain",
+    width: isMobile ? "220px" : "auto",
+    height: isMobile ? "100px" : "60px",
+    maxWidth: isMobile ? "220px" : "320px",
+  }}
+  priority
+/>
           </Link>
 
           {/* Right Navigation */}
