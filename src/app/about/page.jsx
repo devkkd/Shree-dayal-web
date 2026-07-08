@@ -237,7 +237,6 @@ return(
               fill
               className="person-image"
             />
-
           </div>
 
          <div className="message-content">
