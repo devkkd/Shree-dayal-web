@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -8,7 +9,82 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export default function ContactPage() {
+    const [submitted, setSubmitted] = useState(false);
 
+    const [formData, setFormData] = useState({
+        fullName: "",
+        email: "",
+        company: "",
+        phone: "",
+        country: "",
+        category: "",
+        message: "",
+    });
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value,
+        });
+    };
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            const whatsappMessage = `
+*New Contact Enquiry*
+
+👤 Name: ${formData.fullName}
+
+🏢 Company: ${formData.company}
+
+🌍 Country: ${formData.country}
+
+📧 Email: ${formData.email}
+
+📱 Phone: ${formData.phone}
+
+📦 Product Category:
+${formData.category}
+
+📝 Message:
+${formData.message}
+`;
+
+            window.open(
+                `https://wa.me/919314634747?text=${encodeURIComponent(
+                    whatsappMessage
+                )}`,
+                "_blank"
+            );
+
+            setSubmitted(true);
+
+            setFormData({
+                fullName: "",
+                email: "",
+                company: "",
+                phone: "",
+                country: "",
+                category: "",
+                message: "",
+            });
+
+        } else {
+            alert("Failed to send message.");
+        }
+    };
     return (
 
         <section className={plusJakarta.className}>
@@ -101,9 +177,10 @@ export default function ContactPage() {
 
                                     <br />
 
-                                    G1/94, Tonk Road, RIICO
+                                    G1/94, Tonk Road,<br/>
+                                     RIICO
                                     Sitapura Industrial Area,
-                                    - 302022
+                                    302022
 
                                     <br />
 
@@ -190,143 +267,169 @@ export default function ContactPage() {
 
                             <div className="form-box">
 
-                                <h2>
+                                <form onSubmit={handleSubmit}>
 
-                                    SEND MESSAGE
+                                    <h2>
 
-                                </h2>
-                                <div className="form-grid">
+                                        SEND MESSAGE
 
-                                    <div className="form-group">
+                                    </h2>
+                                    <div className="form-grid">
 
-                                        <label>
-                                            Full Name
-                                        </label>
+                                        <div className="form-group">
 
-                                        <input
-                                            type="text"
-                                            placeholder="Enter your Full Name"
-                                        />
+                                            <label>
+                                                Full Name
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                name="fullName"
+                                                value={formData.fullName}
+                                                onChange={handleChange}
+                                                placeholder="Enter your Full Name"
+                                                required
+                                            />
+
+                                        </div>
+
+                                        <div className="form-group">
+
+                                            <label>
+                                                Email Address
+                                            </label>
+
+                                            <input
+                                                type="email"
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                placeholder="Enter your Email Address"
+                                                required
+                                            />
+
+                                        </div>
+
+                                        <div className="form-group">
+
+                                            <label>
+                                                Company Name
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                name="company"
+                                                value={formData.company}
+                                                onChange={handleChange}
+                                                placeholder="Enter your Company Name"
+                                            />
+
+                                        </div>
+
+                                        <div className="form-group">
+
+                                            <label>
+                                                Phone / WhatsApp Number
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                name="phone"
+                                                value={formData.phone}
+                                                onChange={handleChange}
+                                                placeholder="Enter your Phone / WhatsApp Number"
+                                                required
+                                            />
+
+                                        </div>
+
+                                        <div className="form-group">
+
+                                            <label>
+                                                Country of Import
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                name="country"
+                                                value={formData.country}
+                                                onChange={handleChange}
+                                                placeholder="Enter Country"
+                                            />
+
+                                        </div>
+
+                                        <div className="form-group">
+
+                                            <label>
+                                                Product Category
+                                            </label>
+
+                                            <select
+                                                name="category"
+                                                value={formData.category}
+                                                onChange={handleChange}
+                                                required
+                                                style={{
+                                                    color: formData.category ? "#111" : "#7A7A7A",
+                                                }}
+                                            >
+                                                <option value="" disabled>
+                                                    Select Product Category
+                                                </option>
+
+                                                <option value="Kaftan Dresses">Kaftan Dresses</option>
+                                                <option value="Dresses">Dresses</option>
+                                                <option value="Co-Ord Sets">Co-Ord Sets</option>
+                                                <option value="Blouses">Blouses</option>
+                                                <option value="Tops">Tops</option>
+                                                <option value="Custom Manufacturing">Custom Manufacturing</option>
+                                            </select>
+
+                                        </div>
 
                                     </div>
 
-                                    <div className="form-group">
-
-                                        <label>
-                                            Email Address
-                                        </label>
-
-                                        <input
-                                            type="email"
-                                            placeholder="Enter your Email Address"
-                                        />
-
-                                    </div>
-
-                                    <div className="form-group">
-
-                                        <label>
-                                            Company Name
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            placeholder="Enter your Company Name"
-                                        />
-
-                                    </div>
-
-                                    <div className="form-group">
-
-                                        <label>
-                                            Phone / WhatsApp Number
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            placeholder="Enter your Phone / WhatsApp Number"
-                                        />
-
-                                    </div>
-
-                                    <div className="form-group">
-
-                                        <label>
-                                            Country of Import
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            placeholder="Enter Country"
-                                        />
-
-                                    </div>
-
-                                    <div className="form-group">
-
-                                        <label>
-                                            Product Category
-                                        </label>
-
-                                        <select
-                                            defaultValue=""
-                                            style={{ color: "#7A7A7A" }}
-                                        >
-                                            <option value="" disabled style={{ color: "#7A7A7A" }}>
-                                                Select Product Category
-                                            </option>
-
-                                            <option style={{ color: "#111" }}>Kaftan Dresses</option>
-                                            <option style={{ color: "#111" }}>Dresses</option>
-                                            <option style={{ color: "#111" }}>Co-Ord Sets</option>
-                                            <option style={{ color: "#111" }}>Blouses</option>
-                                            <option style={{ color: "#111" }}>Tops</option>
-                                            <option style={{ color: "#111" }}>Custom Manufacturing</option>
-                                        </select>
-
-                                    </div>
-
-                                </div>
-
-                                <div
-                                    style={{
-                                        marginTop: "22px"
-                                    }}
-                                >
-
-                                    <label
+                                    <div
                                         style={{
-                                            display: "block",
-                                            fontSize: "14px",
-                                            fontWeight: "500",
-                                            marginBottom: "10px",
-                                            color: "#222"
+                                            marginTop: "22px"
                                         }}
                                     >
 
-                                        Special Requirements / Message
+                                        <label
+                                            style={{
+                                                display: "block",
+                                                fontSize: "14px",
+                                                fontWeight: "500",
+                                                marginBottom: "10px",
+                                                color: "#222"
+                                            }}
+                                        >
 
-                                    </label>
+                                            Special Requirements / Message
 
-                                    <textarea
+                                        </label>
 
-                                        placeholder="Enter your Special Requirements / Message"
+                                        <textarea
+                                            name="message"
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            placeholder="Enter your Special Requirements / Message"
+                                            rows={6}
+                                            required
+                                        />
 
-                                        rows={6}
+                                    </div>
 
-                                    />
+                                    <button
+                                        type="submit"
+                                        className="submit-btn"
+                                    >
 
-                                </div>
+                                        Send Message Now →
 
-                                <button
-                                    type="button"
-                                    className="submit-btn"
-                                >
-
-                                    Send Message Now →
-
-                                </button>
-
+                                    </button>
+                                </form>
                             </div>
 
                         </div>
@@ -488,9 +591,23 @@ textarea{
 }
 
 textarea{
+  width:100%;
+  border:1px solid #CFCFCF;
   border-radius:18px;
+  background:#fff;
+  padding:16px 20px;
+  font-size:15px;
+  font-family:inherit;
   resize:none;
   min-height:140px;
+  outline:none;
+
+  color:#111111;          /* Typed text black */
+  caret-color:#111111;    /* Cursor black */
+}
+  textarea::placeholder{
+  color:#7A7A7A;
+  opacity:1;
 }
   /* ================= Placeholder ================= */
 

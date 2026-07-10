@@ -120,17 +120,72 @@ function MobileDrawer({ open, onClose }) {
 
         {/* Nav links */}
         <nav className="drawer-nav">
-          {allNav.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="drawer-link"
-              onClick={onClose}
-            >
-              <span>{item.label}</span>
-              {item.hasDropdown && <ChevronDown />}
-            </Link>
-          ))}
+         {allNav.map((item) =>
+
+  item.hasDropdown ? (
+
+    <div key={item.label}>
+
+      <button
+        className="drawer-link"
+        onClick={() => setProductOpen(!productOpen)}
+        style={{
+          width: "100%",
+          background: "none",
+          border: "none",
+          cursor: "pointer",
+        }}
+      >
+        <span>{item.label}</span>
+
+        <ChevronDown />
+      </button>
+
+      {productOpen && (
+
+        <div
+          style={{
+            background: "#fafafa",
+            padding: "8px 0 10px 18px",
+          }}
+        >
+
+          <Link href="/ourProduct/dresses" className="drawer-link" onClick={onClose}>Dresses</Link>
+
+          <Link href="/ourProduct/shirts" className="drawer-link" onClick={onClose}>Blouses, Tops & Shirts</Link>
+
+          <Link href="/ourProduct/skirts" className="drawer-link" onClick={onClose}>Skirts</Link>
+
+          <Link href="/ourProduct/trousers" className="drawer-link" onClick={onClose}>Trousers</Link>
+
+          <Link href="/ourProduct/kaftans" className="drawer-link" onClick={onClose}>Kaftans & Cover Ups</Link>
+
+          <Link href="/ourProduct/shorts" className="drawer-link" onClick={onClose}>Shorts</Link>
+
+          <Link href="/ourProduct/co-ords" className="drawer-link" onClick={onClose}>Co-ord Sets</Link>
+
+          <Link href="/ourProduct/rompers" className="drawer-link" onClick={onClose}>Rompers & Jump Suits</Link>
+
+        </div>
+
+      )}
+
+    </div>
+
+  ) : (
+
+    <Link
+      key={item.label}
+      href={item.href}
+      className="drawer-link"
+      onClick={onClose}
+    >
+      {item.label}
+    </Link>
+
+  )
+
+)}
         </nav>
 
         {/* CTA */}
@@ -205,31 +260,32 @@ function ProductDropdown({
       onMouseLeave={onMouseLeave}
     >
       <div className="dropdown-content">
-        <div className="dropdown-column">
-          {products.slice(0, 7).map((item) => (
-            <Link
-  key={item.label}
-  href={item.href}
-  className="dropdown-item"
-  onClick={onClose}
->
-              {item.label}
-            </Link>
-          ))}
-        </div>
-        <div className="dropdown-column">
-          {products.slice(7).map((item) => (
-           <Link
-  key={item.label}
-  href={item.href}
-  className="dropdown-item"
-  onClick={onClose}
->
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+  <div className="dropdown-column">
+    {products.slice(0, 4).map((item) => (
+      <Link
+        key={item.label}
+        href={item.href}
+        className="dropdown-item"
+        onClick={onClose}
+      >
+        {item.label}
+      </Link>
+    ))}
+  </div>
+
+  <div className="dropdown-column">
+    {products.slice(4).map((item) => (
+      <Link
+        key={item.label}
+        href={item.href}
+        className="dropdown-item"
+        onClick={onClose}
+      >
+        {item.label}
+      </Link>
+    ))}
+  </div>
+</div>
     </div>
   );
 }
@@ -460,19 +516,17 @@ export default function Header() {
     transform:translateY(0);
 }
 
-        .dropdown-content {
-          max-width: 1400px;
-          margin: 0 auto;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 32px;
-        }
+       .dropdown-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 40px;
+}
 
-        .dropdown-column {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
+.dropdown-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
         .dropdown-item {
           font-family: 'Plus Jakarta Sans', sans-serif;
@@ -939,10 +993,10 @@ justify-content:center;
                   onMouseEnter={handleDropdownEnter}
                   onMouseLeave={handleDropdownLeave}
                 >
-                  <Link href={item.href} className="nav-link">
-                    {item.label}
-                    {item.hasDropdown && <ChevronDown />}
-                  </Link>
+                <div className="nav-link">
+  {item.label}
+  <ChevronDown />
+</div>
                 <ProductDropdown
   isOpen={dropdownOpen}
   onMouseEnter={handleDropdownEnter}

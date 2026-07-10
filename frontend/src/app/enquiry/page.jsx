@@ -653,8 +653,13 @@ ${formData.message}
   resize:none;
   outline:none;
   font-size:14px;
+  color:#111111;
+  caret-color:#111111;
 }
-
+.field textarea::placeholder{
+  color:#A8A8A8;
+  opacity:1;
+}
 /* ---------------- SELECT ---------------- */
 
 .select-wrapper{

@@ -9,15 +9,15 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const products = [
-  { image: "/home/14.png", title: "Dresses" },
-  { image: "/home/15.png", title: "Blouses, Tops & Shirts" },
-  { image: "/home/16.png", title: "Skirts" },
-  { image: "/home/17.png", title: "Trousers" },
-  { image: "/home/18.png", title: "Kaftan & Cover Ups" },
-  { image: "/home/19.png", title: "Shorts" },
+  { image: "/drees/dresses/1.png", title: "Dresses" },
+  { image: "/drees/tops/3.png", title: "Blouses, Tops & Shirts" },
+  { image: "/drees/skirts/4.png", title: "Skirts" },
+  { image: "/drees/trousers/1.png", title: "Trousers" },
+  { image: "/drees/kaftanandcoverups/1.png", title: "Kaftan & Cover Ups" },
+  { image: "/drees/shorts/3.png", title: "Shorts" },
 
-  { image: "/home/21.png", title: "Co-ords Sets" },
-  { image: "/home/22.png", title: "Rompers & Jump Suits" },
+  { image: "/drees/coordsets1/2.png", title: "Co-ords Sets" },
+  { image: "/drees/rompersjumpsuits/1.png", title: "Rompers & Jump Suits" },
 
 ];
 

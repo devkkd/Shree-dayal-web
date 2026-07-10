@@ -24,8 +24,8 @@ const banners = [
     mobile: "/home/hero7.png",
   },
   {
-    desktop: "/home/hero4.png",
-    mobile: "/home/hero8.png",
+    desktop: "/home/hero9.png",
+    mobile: "/home/hero10.png",
   },
 ];
 export default function HeroSection() {

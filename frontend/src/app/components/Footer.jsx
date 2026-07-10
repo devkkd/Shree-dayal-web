@@ -99,7 +99,7 @@ const toggle = (section) => {
                 WOMEN'S READYMADE GARMENTS,
                 MANUFACTURED AT THE HEART OF INDIA'S
                 FASHION CAPITAL,<br/>
-                <span> JAIPUR. SINCE 2019.</span>
+                <span> JAIPUR. SINCE 1993.</span>
               </p>
 
             </div>
@@ -302,7 +302,7 @@ const toggle = (section) => {
 
       <br />
 
-      G1/94 Tonk Road
+      G1/94, Tonk Road ,RIICO
 
       <br />
 
