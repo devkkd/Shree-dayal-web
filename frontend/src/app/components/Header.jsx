@@ -167,8 +167,8 @@ function MobileDrawer({ open, onClose }) {
               src="/headerlogo.png"
               alt="Shree Dayal Fashions LLP Logo"
               width={150}
-              height={150}
-              style={{ objectFit: "contain" }}
+              height={50}
+              style={{ objectFit: "contain", width: "130px", height: "auto" }}
             />
           </Link>
           <button className="drawer-close" onClick={onClose} aria-label="Close menu">

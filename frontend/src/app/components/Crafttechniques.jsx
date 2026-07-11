@@ -35,7 +35,7 @@ const craftData = [
   {
     id: 4,
     slug: "patch-work",
-    image: "/techniques/new-2.png",
+    image: "/techniques/11.png",
     title: "Patch Work",
     description:
       "Expertly stitched fabric panels create artistic textures, unique patterns, and handcrafted garments with exceptional visual appeal.",
@@ -43,7 +43,7 @@ const craftData = [
   {
     id: 5,
     slug: "embellishment-beading-work",
-    image: "/techniques/new-1.png",
+    image: "/techniques/12.png",
     title: "Embellishment / Beading Work",
     description:
       "Luxurious embellishments using beads, sequins, pearls, stones, and decorative trims add elegance and premium detailing to every garment.",

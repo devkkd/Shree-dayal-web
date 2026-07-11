@@ -205,7 +205,7 @@ const craftDetails = [
 
   title: "Embellishment / Beading Work",
 
-  heroImage: "/techniques/12.png",
+  heroImage: "/techniques/new-1.png",
 
   gallery: [
     "/embellishmentbeadwork/1.png",

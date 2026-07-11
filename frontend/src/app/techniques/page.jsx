@@ -84,7 +84,7 @@ const techniques = [
   {
     id: 5,
     slug: "patch-work",
-    image: "/techniques/11.png",
+    image: "/techniques/new-2.png",
     title: "Patch Work",
     paragraphs: [
       [
@@ -102,7 +102,7 @@ const techniques = [
   {
     id: 6,
     slug: "embellishment-beading-work",
-    image: "/techniques/12.png",
+    image: "/techniques/new-1.png",
     title: "Embellishment / Beading Work",
     paragraphs: [
       [
