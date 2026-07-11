@@ -11,7 +11,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export default function GarmentFairSection() {
   return (
-    <section className={`fair-section ${plusJakarta.className}`}>
+    <section className={`fair-section ${plusJakarta.className}`} style={{ background: "#FFFEFB" }}>
       <div className="container">
 
         <div className="fair-grid">
@@ -63,11 +63,12 @@ export default function GarmentFairSection() {
           </div>
 
           {/* Right Image */}
-          <div className="image-wrapper">
+          <div className="image-wrapper" style={{ position: "relative", width: "100%", overflow: "hidden" }}>
             <Image
               src="/home/24.png"
               alt="Global Garment Fair"
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 60vw, 70vw"
               className="fair-image"
               priority
             />
@@ -119,10 +120,12 @@ export default function GarmentFairSection() {
           width: 100%;
           height: 500px;
           overflow: hidden;
+          background: #f0f0f0;
         }
 
         .fair-image {
           object-fit: cover;
+          transition: opacity 0.4s ease;
         }
 
         /* Large Tablet */

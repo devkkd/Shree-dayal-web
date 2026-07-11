@@ -37,7 +37,7 @@ export default function ReviewsSection() {
   const duplicatedReviews = [...reviews, ...reviews];
 
   return (
-    <section className={`reviews-section ${plusJakarta.className}`}>
+    <section className={`reviews-section ${plusJakarta.className}`} style={{ background: "#FFFEFB" }}>
       <div className="container">
 
         <h2 className="heading">

@@ -23,7 +23,7 @@ const products = [
 
 export default function ExportCollection() {
   return (
-    <section className={`collection-section ${plusJakarta.className}`}>
+    <section className={`collection-section ${plusJakarta.className}`} style={{ background: "#FFFEFB" }}>
       <div className="container">
 
         <h2 className="heading">
@@ -37,11 +37,12 @@ export default function ExportCollection() {
         <div className="grid">
           {products.map((item, index) => (
             <div className="card" key={index}>
-              <div className="image-wrapper">
+              <div className="image-wrapper" style={{ position: "relative", width: "100%", aspectRatio: "0.72", overflow: "hidden" }}>
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 992px) 33vw, 25vw"
                   className="product-image"
                 />
               </div>
@@ -96,11 +97,7 @@ export default function ExportCollection() {
         }
 
         .image-wrapper {
-          position: relative;
-          width: 100%;
-          aspect-ratio: 0.72;
-          overflow: hidden;
-          background: #f3f3f3;
+          background: #f0f0f0;
         }
 
         .product-image {

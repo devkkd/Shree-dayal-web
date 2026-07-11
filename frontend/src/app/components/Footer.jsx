@@ -2,35 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { FaInstagram, FaFacebookF, FaYoutube,FaLinkedinIn } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn } from "react-icons/fa";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
 const collections = [
-  "Dresses",
-  "Blouses",
-  "Skirts",
-  "Trousers",
-  "Kaftan",
-  "Shorts",
-  "Shirts",
-  "Cover-Ups",
-  "Pants",
-  "Romper",
-  "Jump Suits",
-  "Ponchos",
+  { label: "Dresses", href: "/ourProduct/dresses" },
+  { label: "Blouses", href: "/ourProduct/shirts" },
+  { label: "Skirts", href: "/ourProduct/skirts" },
+  { label: "Trousers", href: "/ourProduct/trousers" },
+  { label: "Kaftan", href: "/ourProduct/kaftans" },
+  { label: "Shorts", href: "/ourProduct/shorts" },
+  { label: "Shirts", href: "/ourProduct/shirts" },
+  { label: "Cover-Ups", href: "/ourProduct/kaftans" },
+  { label: "Co-ord Sets", href: "/ourProduct/co-ords" },
+  { label: "Rompers", href: "/ourProduct/rompers" },
+  { label: "Jump Suits", href: "/ourProduct/rompers" },
+  // { label: "Ponchos", href: "/ourProduct" },
 ];
 
 export default function Footer() {
-  const [open, setOpen] = useState(null);
-
-const toggle = (section) => {
-  setOpen(open === section ? null : section);
-};
   return (
     <footer className={`footer ${plusJakarta.className}`}>
       
@@ -112,8 +106,8 @@ const toggle = (section) => {
 
   <ul>
     {collections.map((item) => (
-      <li key={item}>
-        <Link href="/ourProduct">{item}</Link>
+      <li key={item.label}>
+        <Link href={item.href}>{item.label}</Link>
       </li>
     ))}
   </ul>
@@ -179,11 +173,11 @@ const toggle = (section) => {
   <p className="address">
     Shree Dayal Fashions LLP
     <br />
-    G1/94, Tonk Road, RIICO
+    G1/94, Tonk Road,
     <br />
-    Sitapura Industrial Area,
+     RIICO Sitapura Industrial Area,
     <br />
-    Jaipur Rajasthan 302022
+    Jaipur, Rajasthan 302022
   </p>
 
   <p className="contact">
@@ -209,8 +203,8 @@ const toggle = (section) => {
 
     <ul>
       {collections.map((item) => (
-        <li key={item}>
-          <Link href="/ourProduct">{item}</Link>
+        <li key={item.label}>
+          <Link href={item.href}>{item.label}</Link>
         </li>
       ))}
     </ul>
@@ -231,15 +225,15 @@ const toggle = (section) => {
 
       <li><Link href="/techniques">Our Craft Techniques</Link></li>
 
-      <li><Link href="#">Request a Quote</Link></li>
+      <li><Link href="/enquiry">Request a Quote</Link></li>
 
       <li><Link href="/contact">Contact Us</Link></li>
 
       <li><Link href="/faq">FAQ's</Link></li>
 
-      <li><Link href="#">Terms of Service</Link></li>
+      {/* <li><Link href="#">Terms of Service</Link></li>
 
-      <li><Link href="#">Privacy Policy</Link></li>
+      <li><Link href="#">Privacy Policy</Link></li> */}
 
     </ul>
 
@@ -518,7 +512,7 @@ const toggle = (section) => {
 
         li a{
           text-decoration:none;
-          color:balck;
+          color: black;
           font-size:8px;
         }
 
@@ -560,7 +554,7 @@ const toggle = (section) => {
         .contact{
           font-size:13px;
           line-height:1.8;
-          color:balck;
+          color: black;
         }
 
         .contact{

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { products, categories } from "../ourProduct/products";
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
 
@@ -46,19 +48,75 @@ const HamburgerIcon = () => (
   </svg>
 );
 
+// ─── Search helpers ───────────────────────────────────────────────────────────
+
+function getSearchResults(query) {
+  if (!query || query.trim().length < 2) return [];
+  const q = query.toLowerCase().trim();
+  const results = [];
+
+  products.forEach((p) => {
+    const match =
+      p.name.toLowerCase().includes(q) ||
+      p.categoryName.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.specifications || []).some((s) =>
+        s.value.toLowerCase().includes(q) || s.label.toLowerCase().includes(q)
+      );
+    if (match) {
+      results.push({
+        type: "product",
+        label: p.name,
+        sub: p.categoryName,
+        href: `/ourProduct/${p.category}/${p.slug}`,
+        image: p.image,
+      });
+    }
+  });
+
+  categories.forEach((c) => {
+    if (c.title.toLowerCase().includes(q) || c.slug.includes(q)) {
+      results.push({
+        type: "category",
+        label: c.title,
+        sub: "View all →",
+        href: `/ourProduct/${c.slug}`,
+        image: c.image,
+      });
+    }
+  });
+
+  return results.slice(0, 7);
+}
+
+function SearchResults({ query, onSelect }) {
+  const results = getSearchResults(query);
+  if (!query || query.trim().length < 2) return null;
+  return (
+    <div className="search-results-dropdown">
+      {results.length === 0 ? (
+        <div className="search-no-results">No results for &ldquo;{query}&rdquo;</div>
+      ) : (
+        results.map((r, i) => (
+          <Link key={i} href={r.href} className="search-result-row" onClick={onSelect}>
+            <div className="search-result-img" style={{ position: "relative", width: 40, height: 40, flexShrink: 0, borderRadius: 6, overflow: "hidden", background: "#f0f0f0" }}>
+              <Image src={r.image} alt={r.label} fill sizes="40px" style={{ objectFit: "cover" }} />
+            </div>
+            <div className="search-result-info">
+              <span className="search-result-name">{r.label}</span>
+              <span className="search-result-sub">{r.sub}</span>
+            </div>
+            {r.type === "category" && <span className="search-result-badge">Category</span>}
+          </Link>
+        ))
+      )}
+    </div>
+  );
+}
+
 // ─── Announcement Bar ─────────────────────────────────────────────────────────
 
 function AnnouncementBar() {
-  const [isMobile,setIsMobile]=useState(false);
-
-useEffect(()=>{
-const resize=()=>{
-setIsMobile(window.innerWidth<=768);
-}
-resize();
-window.addEventListener("resize",resize);
-return()=>window.removeEventListener("resize",resize);
-},[]);
   return (
     <div className="announcement-bar">
       <button className="ann-btn" aria-label="Previous">
@@ -296,10 +354,14 @@ export default function Header() {
   const [searchValue, setSearchValue] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchExpanded, setSearchExpanded] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
   const [enquiryCount, setEnquiryCount] = useState(0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [dropdownTimeout, setDropdownTimeout] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const desktopSearchRef = useRef(null);
+  const mobileSearchRef = useRef(null);
+  const router = useRouter();
 
   useEffect(() => {
     const resize = () => {
@@ -335,6 +397,40 @@ export default function Header() {
     setDropdownOpen(true);
   };
 
+  // Close search results on outside click
+  useEffect(() => {
+    const handler = (e) => {
+      if (
+        desktopSearchRef.current && !desktopSearchRef.current.contains(e.target) &&
+        mobileSearchRef.current && !mobileSearchRef.current.contains(e.target)
+      ) {
+        setSearchFocused(false);
+      } else if (
+        desktopSearchRef.current && !desktopSearchRef.current.contains(e.target) &&
+        !mobileSearchRef.current
+      ) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchValue.trim()) {
+      router.push(`/ourProduct?search=${encodeURIComponent(searchValue.trim())}`);
+      setSearchFocused(false);
+      setSearchExpanded(false);
+      setSearchValue("");
+    }
+  };
+
+  const handleResultSelect = () => {
+    setSearchFocused(false);
+    setSearchExpanded(false);
+    setSearchValue("");
+  };
   const handleDropdownLeave = () => {
     const timeout = setTimeout(() => {
       setDropdownOpen(false);
@@ -456,8 +552,10 @@ export default function Header() {
           margin: 0 auto;
         }
         .logo-image {
-          width: 100%;
-          height: auto;
+          object-fit: contain;
+          width: auto;
+          height: 60px;
+          max-width: 300px;
         }
 
         /* ── Nav links ── */
@@ -799,7 +897,8 @@ padding:0 14px;
           .nav-left,
           .nav-right,
           .cta-btn,
-          .product-dropdown {
+          .product-dropdown,
+          .desktop-search-btn {
             display: none;
           }
 
@@ -824,15 +923,19 @@ justify-content:center;
 }
 
 
-          /* Logo smaller */
+          /* Logo centered */
           .logo-wrap {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .logo-image {
+            height: 44px;
+            max-width: 180px;
+          }
 
           /* Mobile drawer visible */
           .drawer-overlay {
@@ -860,7 +963,72 @@ justify-content:center;
           align-items: center;
           justify-content: center;
           padding: 8px;
-          color: #333;
+          color: #555;
+          transition: color 0.2s;
+          flex-shrink: 0;
+        }
+        .desktop-search-btn:hover {
+          color: #649933;
+        }
+
+        /* ── Search Results Dropdown ── */
+        .search-results-dropdown {
+          position: absolute;
+          top: calc(100% + 8px);
+          left: 0;
+          right: 0;
+          background: #fff;
+          border: 1px solid #e8e8e8;
+          border-radius: 12px;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+          z-index: 2000;
+          overflow: hidden;
+        }
+        .search-result-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 14px;
+          text-decoration: none;
+          color: #111;
+          border-bottom: 1px solid #f5f5f5;
+          transition: background 0.15s;
+        }
+        .search-result-row:last-child { border-bottom: none; }
+        .search-result-row:hover { background: #f7fbf2; }
+        .search-result-info {
+          flex: 1;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .search-result-name {
+          font-size: 13px;
+          font-weight: 600;
+          color: #111;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .search-result-sub {
+          font-size: 11px;
+          color: #888;
+        }
+        .search-result-badge {
+          font-size: 10px;
+          font-weight: 600;
+          color: #649933;
+          background: #f0f7e8;
+          padding: 2px 8px;
+          border-radius: 999px;
+          flex-shrink: 0;
+        }
+        .search-no-results {
+          padding: 16px 14px;
+          font-size: 13px;
+          color: #888;
+          text-align: center;
         }
 
         /* ────────────────────────────────────────────────────────────────────────── */
@@ -973,12 +1141,13 @@ justify-content:center;
           </button>
         </div>
 
-        {/* Desktop: Search + Nav + CTA */}
+        {/* Desktop: Nav + CTA */}
         <div style={{ display: "flex", alignItems: "center", gap: "32px", flex: 1 }}>
-          {/* Search Button */}
+          {/* Desktop Search Icon */}
           <button
             className="desktop-search-btn"
             onClick={() => setSearchExpanded(!searchExpanded)}
+            aria-label="Search"
           >
             <SearchIcon />
           </button>
@@ -1015,19 +1184,14 @@ justify-content:center;
 
           {/* Centered Logo */}
           <Link href="/" className="logo-wrap">
-           <Image
-  src="/logo2.png"
-  alt="Shree Dayal Fashions LLP"
-  width={500}
-  height={200}
-  style={{
-    objectFit: "contain",
-    width: isMobile ? "220px" : "auto",
-    height: isMobile ? "100px" : "60px",
-    maxWidth: isMobile ? "220px" : "320px",
-  }}
-  priority
-/>
+            <Image
+              src="/logo2.png"
+              alt="Shree Dayal Fashions LLP"
+              width={500}
+              height={200}
+              className="logo-image"
+              priority
+            />
           </Link>
 
           {/* Right Navigation */}
@@ -1062,53 +1226,73 @@ justify-content:center;
         </div>
       </header>
 
-      {/* Mobile search bar (expandable) */}
+      {/* Search overlay — works for both desktop & mobile */}
       {searchExpanded && (
         <div
-          className="search-box-mobile active"
+          ref={desktopSearchRef}
           style={{
-            display: "flex",
             position: "fixed",
-            top: "calc(55px + 1px)",
+            top: 0,
             left: 0,
             right: 0,
-            width: "100%",
-            height: "40px",
-            borderRadius: 0,
-            border: "none",
-            borderBottom: "1px solid #eee",
-            background: "#fff",
-            padding: "12px 16px",
-            gap: "16px",
-            zIndex: 100,
+            bottom: 0,
+            zIndex: 999,
+            background: "rgba(0,0,0,0.4)",
           }}
-        >
-          <SearchIcon />
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            className="search-input"
-            autoFocus
-          />
-          <button
-            onClick={() => {
+          onMouseDown={(e) => {
+            // Close if clicking the backdrop (not the inner panel)
+            if (e.target === e.currentTarget) {
               setSearchExpanded(false);
               setSearchValue("");
-            }}
+              setSearchFocused(false);
+            }
+          }}
+        >
+          <div
             style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#999",
-              padding: "4px 8px",
-              display: "flex",
-              alignItems: "center",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              background: "#fff",
+              borderBottom: "1px solid #eee",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.1)",
+              padding: "14px 20px",
             }}
           >
-            <CloseIcon />
-          </button>
+            <form
+              onSubmit={handleSearchSubmit}
+              style={{ display: "flex", alignItems: "center", gap: "12px", maxWidth: 700, margin: "0 auto" }}
+            >
+              <SearchIcon />
+              <input
+                type="text"
+                placeholder="Search products, categories..."
+                value={searchValue}
+                onChange={(e) => { setSearchValue(e.target.value); setSearchFocused(true); }}
+                onFocus={() => setSearchFocused(true)}
+                className="search-input"
+                autoFocus
+                autoComplete="off"
+                style={{ flex: 1, fontSize: 15, border: "none", outline: "none", background: "transparent", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              />
+              <button
+                type="button"
+                onClick={() => { setSearchExpanded(false); setSearchValue(""); setSearchFocused(false); }}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#666", display: "flex", alignItems: "center" }}
+                aria-label="Close search"
+              >
+                <CloseIcon />
+              </button>
+            </form>
+
+            {/* Results */}
+            {searchFocused && searchValue.trim().length >= 2 && (
+              <div style={{ maxWidth: 700, margin: "8px auto 0", maxHeight: 360, overflowY: "auto" }}>
+                <SearchResults query={searchValue} onSelect={handleResultSelect} />
+              </div>
+            )}
+          </div>
         </div>
       )}
     </>

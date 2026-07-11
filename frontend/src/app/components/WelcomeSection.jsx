@@ -34,7 +34,7 @@ animate={{ color: "#151515" }}
 }
 export default function WelcomeSection() {
   return (
-    <section className={`welcome-section ${plusJakarta.className}`}>
+    <section className={`welcome-section ${plusJakarta.className}`} style={{ background: "#FFFEFB" }}>
       <div className="container">
 
         <h2 className="heading">

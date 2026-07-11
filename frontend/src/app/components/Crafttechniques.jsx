@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { useState, useEffect } from "react";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -36,7 +35,7 @@ const craftData = [
   {
     id: 4,
     slug: "patch-work",
-    image: "/techniques/11.png",
+    image: "/techniques/new-2.png",
     title: "Patch Work",
     description:
       "Expertly stitched fabric panels create artistic textures, unique patterns, and handcrafted garments with exceptional visual appeal.",
@@ -44,7 +43,7 @@ const craftData = [
   {
     id: 5,
     slug: "embellishment-beading-work",
-    image: "/techniques/12.png",
+    image: "/techniques/new-1.png",
     title: "Embellishment / Beading Work",
     description:
       "Luxurious embellishments using beads, sequins, pearls, stones, and decorative trims add elegance and premium detailing to every garment.",
@@ -59,23 +58,11 @@ const craftData = [
   },
 ];
 export default function CraftTechniques() {
- const [isMobile, setIsMobile] = useState(false);
-useEffect(() => {
-  const checkMobile = () => {
-    setIsMobile(window.innerWidth <= 640);
-  };
-
-  checkMobile(); // Initial check
-
-  window.addEventListener("resize", checkMobile);
-
-  return () => window.removeEventListener("resize", checkMobile);
-}, []);
   return (
     <>
     
 
-      <section className="ct-section">
+      <section className="ct-section" style={{ background: "#FFFEFB" }}>
         {/* ── HEADER ── */}
         <div className="ct-header">
           <h1 className="ct-h1">Heritage Woven Into Every Thread</h1>
@@ -95,48 +82,23 @@ useEffect(() => {
         <div className="ct-grid">
          {craftData.slice(0, 6).map((craft) => (
             <div key={craft.id} className="ct-card">
-              <div className="ct-img-wrap">
+              <div className="ct-img-wrap" style={{ position: "relative", width: "100%", overflow: "hidden", borderRadius: "16px" }}>
                 <Image
                   src={craft.image}
                   alt={craft.title}
                   fill
                   className="ct-img"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
               <div className="ct-card-body">
                 <h3 className="ct-card-title">{craft.title}</h3>
                 <p className="ct-card-desc">{craft.description}</p>
                 <div className="ct-card-actions">
-       <Link
-href={`/techniques/${craft.slug}`}
-  style={{
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-
-    width: isMobile ? "100%" : "auto",
-
-    height: isMobile ? 32 : 40,
-    padding: isMobile ? "0 8px" : "0 20px",
-
-    background: "#0E0E0E",
-    color: "#FFFFFF",
-
-    borderRadius: "999px",
-    textDecoration: "none",
-
-    fontSize: isMobile ? 9 : 11,
-    fontWeight: 500,
-    lineHeight: 1,
-
-    whiteSpace: "nowrap",
-    transition: "all .3s ease",
-  }}
->
-  {isMobile ? "See Full Details →" : "See Full Details →"}
-</Link>
-               </div>
+                  <Link href={`/techniques/${craft.slug}`} className="ct-detail-btn">
+                    See Full Details →
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
@@ -144,33 +106,9 @@ href={`/techniques/${craft.slug}`}
 
         {/* ── FOOTER CTA ── */}
         <div className="ct-footer">
-    <Link
-  href="/techniques"
-  style={{
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-
-    width: isMobile ? "210px" : "auto",
-    height: isMobile ? "44px" : "64px",
-
-    padding: isMobile ? "0 16px" : "0 34px",
-
-    background: "#649933",
-    color: "#FFFFFF",
-
-    borderRadius: "999px",
-    textDecoration: "none",
-
-    fontSize: isMobile ? "11px" : "13px",
-    fontWeight: "500",
-
-    whiteSpace: "nowrap",
-    transition: "all .3s ease",
-  }}
->
-  See Full Our Craft Techniques →
-</Link>
+          <Link href="/techniques" className="ct-footer-btn">
+            See Full Our Craft Techniques →
+          </Link>
         </div>
 
         <style jsx>{`
@@ -249,16 +187,47 @@ href={`/techniques/${craft.slug}`}
           }
 
           .ct-img-wrap {
-            position: relative;
-            width: 100%;
             aspect-ratio: 4 / 2.5;
-            overflow: hidden;
-            border-radius: 16px;
-            background: #e8e8e8;
+            background: #f0f0f0;
           }
 
           .ct-img {
             object-fit: cover;
+          }
+
+          /* ── Detail Button ── */
+          .ct-detail-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 20px;
+            background: #0E0E0E;
+            color: #FFFFFF;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+          }
+
+          /* ── Footer Button ── */
+          .ct-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 64px;
+            padding: 0 34px;
+            background: #649933;
+            color: #FFFFFF;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
           }
 
           .ct-card-body {
@@ -374,6 +343,14 @@ href={`/techniques/${craft.slug}`}
     border-radius: 12px;
   }
 
+  .ct-detail-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 10px;
+    width: 100%;
+    justify-content: center;
+  }
+
   .ct-card-body {
     padding: 10px 2px 0;
   }
@@ -401,15 +378,6 @@ href={`/techniques/${craft.slug}`}
     gap: 8px;
   }
 
-  /* Button */
-  .ct-card-actions a {
-    height: 34px !important;
-    padding: 0 12px !important;
-    font-size: 10px !important;
-    width: 100%;
-    justify-content: center;
-  }
-
  /* Footer Button */
 .ct-footer {
   margin-top: 14px;
@@ -417,7 +385,7 @@ href={`/techniques/${craft.slug}`}
   justify-content: center;
 }
 
-.ct-footer a {
+.ct-footer-btn {
   width: fit-content;
   min-width: 210px;
   height: 44px !important;

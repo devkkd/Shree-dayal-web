@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
@@ -199,18 +199,6 @@ const faqs = [
 
 export default function CraftTechniques() {
   const [open, setOpen] = useState(0);
-const [isMobile, setIsMobile] = useState(false);
-
-useEffect(() => {
-  const checkMobile = () => {
-    setIsMobile(window.innerWidth <= 768);
-  };
-
-  checkMobile();
-  window.addEventListener("resize", checkMobile);
-
-  return () => window.removeEventListener("resize", checkMobile);
-}, []);
   return (
     <section className={`craft-page ${plusJakarta.className}`}>
       <div className="container">
@@ -251,31 +239,37 @@ useEffect(() => {
           {techniques.map((item) => (
             <div className="technique-card" key={item.id}>
               {/* IMAGE */}
-              <div className="technique-image">
+              <div className="technique-image" style={{ position: "relative" }}>
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 40vw, 480px"
                   className="image"
-                />
-              </div>
+                />              </div>
 
               {/* CONTENT */}
               <div className="technique-content">
                 <h2>{item.title}</h2>
 
-               {(isMobile ? item.paragraphs.slice(0, 1) : item.paragraphs).map(
-  (paragraph, index) => (
-    <p key={index}>
-      {paragraph.map((line, i) => (
-        <span key={i}>
-          {line}
-          {i !== paragraph.length - 1 && line !== "" && <br />}
-        </span>
-      ))}
-    </p>
-  )
-)}
+                {/* Mobile: plain text, 2-line clamp */}
+                <p className="technique-desc-mobile">
+                  {item.paragraphs[0].join(" ")}
+                </p>
+
+                {/* Desktop: full paragraphs with spans/br */}
+                <div className="technique-desc-desktop">
+                  {item.paragraphs.map((paragraph, index) => (
+                    <p key={index}>
+                      {paragraph.map((line, i) => (
+                        <span key={i}>
+                          {line}
+                          {i !== paragraph.length - 1 && line !== "" && <br />}
+                        </span>
+                      ))}
+                    </p>
+                  ))}
+                </div>
 
                <Link
   href={`/techniques/${item.slug}`}
@@ -434,7 +428,7 @@ useEffect(() => {
           font-weight: 600;
           line-height: 1.6;
           color: #111;
-          letter-spacing: -2px;
+          letter-spacing: -0.5px;
         }
 
         .hero-right {
@@ -520,6 +514,16 @@ useEffect(() => {
 
         .technique-content p:last-of-type {
           margin-bottom: 24px;
+        }
+
+        /* Mobile description — hidden on desktop */
+        .technique-desc-mobile {
+          display: none;
+        }
+
+        /* Desktop description — shown on desktop */
+        .technique-desc-desktop {
+          display: block;
         }
 
         .cta-button {
@@ -767,17 +771,19 @@ useEffect(() => {
         /* ================= 768px ================= */
         @media (max-width: 768px) {
           .craft-page {
-  background: #FFFEFB;
-  padding: 60px 0 60px;
-}
+            background: #FFFEFB;
+            padding: 60px 0 60px;
+          }
 
           .container {
-            padding: 0 18px;
+            padding: 0 16px;
+            overflow-x: hidden;
           }
 
           .hero-left h1 {
             font-size: 28px;
             line-height: 1.4;
+            letter-spacing: -0.5px;
           }
 
           .eyebrow {
@@ -791,31 +797,70 @@ useEffect(() => {
             margin-bottom: 18px;
           }
 
+          /* ── 2-column grid, equal image heights per row ── */
+          .technique-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 14px;
+            margin-bottom: 50px;
+          }
+
+          /* Card is a flex column. Images all have same aspect-ratio
+             so they're automatically the same height across a row.
+             Title is clamped to 2 lines, desc to 2 lines — so the
+             text block height is also consistent. */
           .technique-card {
-            grid-template-columns: 1fr;
-            gap: 24px;
+            display: flex;
+            flex-direction: column;
           }
 
           .technique-image {
             width: 100%;
-            height: 250px;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            border-radius: 10px;
+            flex-shrink: 0;
+          }
+
+          .technique-content {
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
           }
 
           .technique-content h2 {
-            font-size: 22px;
-            margin-bottom: 18px;
-          }
-
-          .technique-content p {
             font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
           }
 
-          .cta-button {
-            height: 40px;
-            padding: 0 24px;
+          /* Mobile: plain text 2-line clamp — works perfectly */
+          .technique-desc-mobile {
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             font-size: 11px;
+            line-height: 1.5;
+            color: #666;
+            margin: 0 !important;
+            align-self: start;
+          }
+
+          /* Desktop desc hidden on mobile */
+          .technique-desc-desktop {
+            display: none;
+          }
+
+          /* Hide the CTA button — compact card view */
+          .technique-content a {
+            display: none !important;
           }
 
           .faq-wrapper {
@@ -851,22 +896,17 @@ useEffect(() => {
             font-size: 13px;
             line-height: 1.8;
           }
-            .technique-content p:not(:first-of-type){
-  display:none;
-}
-
         }
 
         /* ================= 480px ================= */
         @media (max-width: 480px) {
           .container {
-            padding: 0 16px;
+            padding: 0 14px;
           }
 
-        .craft-page {
-  background: #FFFEFB;
-  padding: 50px 0 50px;
-}
+          .craft-page {
+            padding: 50px 0 50px;
+          }
 
           .hero {
             gap: 20px;
@@ -898,36 +938,40 @@ useEffect(() => {
             margin-bottom: 40px;
           }
 
+          /* Keep 2-col, tighter gap */
           .technique-list {
-            gap: 40px;
-            margin-bottom: 50px;
-          }
-
-          .technique-card {
-            gap: 16px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 10px;
+            margin-bottom: 40px;
           }
 
           .technique-image {
-            width: 100%;
-            height: 220px;
+            aspect-ratio: 3 / 4;
+            height: auto;
           }
 
           .technique-content h2 {
-            font-size: 20px;
-            margin-bottom: 14px;
+            font-size: 12px;
+            margin-bottom: 6px;
           }
 
           .technique-content p {
-            font-size: 12px;
-            line-height: 1.65;
-            margin-bottom: 12px;
+            display: none;
           }
 
-          .cta-button {
-            height: 38px;
-            padding: 0 20px;
+          .technique-desc-mobile {
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             font-size: 10px;
-            margin-top: 8px;
+            line-height: 1.45;
+            color: #666;
+            margin: 0 !important;
+          }
+
+          .technique-desc-desktop {
+            display: none;
           }
 
           .faq-wrapper {

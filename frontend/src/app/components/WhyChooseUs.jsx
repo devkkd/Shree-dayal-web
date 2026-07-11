@@ -49,7 +49,7 @@ const features = [
 
 export default function WhyChooseUs() {
   return (
-    <section className={`why-section ${plusJakarta.className}`}>
+    <section className={`why-section ${plusJakarta.className}`} style={{ background: "#FFFEFB" }}>
       <div className="container">
 
         <h2 className="heading">
@@ -66,6 +66,7 @@ export default function WhyChooseUs() {
                   alt={item.title}
                   width={58}
                   height={58}
+                  loading="lazy"
                   className="feature-icon"
                 />
               </div>
@@ -135,12 +136,24 @@ export default function WhyChooseUs() {
           display: flex;
           justify-content: center;
           margin-bottom: 28px;
+          width: 58px;
+          height: 58px;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+          border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
         }
 
         .feature-icon {
           width: 58px;
           height: 58px;
           object-fit: contain;
+          transition: opacity 0.3s ease;
         }
 
         h3 {
