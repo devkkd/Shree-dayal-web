@@ -38,7 +38,7 @@ const capabilities = [
   },
   {
     id: 5,
-    image: "/process/16.png",
+    image: "/process/new16.png",
     title: "Stitching Floor",
     text: "300 single needle machines, 20 over locks, smocking, button hole and speciality machines",
   },
@@ -62,7 +62,7 @@ const capabilities = [
   },
   {
     id: 9,
-    image: "/process/10.png",
+    image: "/process/new10.png",
     title: "Press & Packing",
     text: "12 steam irons, 2 flat folding machines, professional packaging for export",
   },

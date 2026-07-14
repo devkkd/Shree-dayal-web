@@ -55,7 +55,15 @@ export default function HeroSection() {
 
   return (
     <section className={`hero ${plusJakarta.className}`} style={{ background: "#111", display: "block" }}>
-      <div className="hero-wrapper" style={{ position: "relative", width: "100%", height: "650px", overflow: "hidden", background: "#111" }}>
+   <div
+  className="hero-wrapper"
+  style={{
+    position: "relative",
+    width: "100%",
+    overflow: "hidden",
+    background: "#111",
+  }}
+>
 
         {banners.map((banner, index) => {
           const src = isMobile ? banner.mobile : banner.desktop;
@@ -199,7 +207,7 @@ export default function HeroSection() {
 
         /* Mobile */
         @media (max-width: 768px) {
-          .hero-wrapper { height: 650px; }
+          .hero-wrapper { height: 450px; }
           .arrow { width: 36px; height: 36px; }
           .left-arrow { left: 12px; }
           .right-arrow { right: 12px; }
