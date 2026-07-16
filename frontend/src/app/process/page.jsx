@@ -48,7 +48,7 @@ const processData = [
     {
         step: "Step 4",
         title: "Stitching",
-        image: "/process/16.png",
+        image: "/process/new16.png",
         paragraphs: [
             "Our stitching floor is equipped with 300 single needle machines, 20 overlock, attaching machines, button hole machines, fusing machines, 2 heavy duty machines, and 4 suction irons—supported by electric trimming machines powered by generator floor managers.",
 
@@ -93,7 +93,7 @@ const processData = [
     {
         step: "Step 8",
         title: "Press & Packing",
-        image: "/process/10.png",
+        image: "/process/new10.png",
         paragraphs: [
             "Garments are pressed to a high standard using 12 steam irons and 2 flat folding machines, then packed according to buyer specifications whether individually polybagged, hanger packed, or bulk carton packed.",
 
