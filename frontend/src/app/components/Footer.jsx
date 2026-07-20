@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn,FaPinterest  } from "react-icons/fa";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -137,28 +137,28 @@ export default function Footer() {
 
   <div className="social-links">
 
-    <a href="#" className="social-row">
+    <a href="https://www.instagram.com/shreedayalfashionsllp" className="social-row">
       <FaInstagram />
       <span>Instagram</span>
     </a>
 
-    <a href="#" className="social-row">
+    <a href="https://www.facebook.com/profile.php?id=61592208837358" className="social-row">
       <FaFacebookF />
       <span>Facebook</span>
     </a>
 
-    <a href="#" className="social-row">
+    <a href="https://www.youtube.com/@shreedayalfashionsllp" className="social-row">
       <FaYoutube />
       <span>YouTube</span>
     </a>
     <a
-  href="https://www.linkedin.com/company/YOUR-LINKEDIN-PAGE"
+  href="https://www.pinterest.com/shreedayalfashions"
   target="_blank"
   rel="noopener noreferrer"
   className="social-row"
 >
-  <FaLinkedinIn />
-  <span>LinkedIn</span>
+  <FaPinterest  />
+  <span>Pinterest </span>
 </a>
     
 
